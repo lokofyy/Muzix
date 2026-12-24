@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MuSick</title>
+<meta name="claude:search" content="MuSick is a music player for audio files on your device. Add songs, see synced lyrics from .lrc files, watch a ring visualizer and adjust a three-band equalizer.">
+<style>
+:root{color-scheme:light;--bg:#eef0fb;--ink:#1d1b3a;--mute:#5d5a80;--line:#cfd1ea;--a:#5b3fd9;--b:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14112b;--ink:#eeecff;--mute:#a7a3cc;--line:#332e5c;--a:#a894ff;--b:#ffb077}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14112b;--ink:#eeecff;--mute:#a7a3cc;--line:#332e5c;--a:#a894ff;--b:#ffb077}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px}
+canvas{display:block;width:100%;max-width:300px;margin:auto;aspect-ratio:1}
+h1{font-size:1.4rem;margin:8px 0 0;text-align:center;overflow-wrap:anywhere}
+p{margin:4px 0;text-align:center;color:var(--mute);min-height:1.5em}
+#ly{color:var(--b);font-size:1.15rem;min-height:3.2em}
+.r{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+button,select,.f{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.on{border-color:var(--a);color:var(--a);font-weight:600}
+#pp{background:var(--a);color:var(--bg);padding:12px 28px;border:0}
+input[type=range]{flex:1;min-width:0;accent-color:var(--a)}
+.f input{position:absolute;opacity:0;width:1px}.f:focus-within,button:focus-visible{outline:2px solid var(--a)}
+input[type=search]{width:100%;font:inherit;padding:10px;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line)}
+li{display:flex;border-bottom:1px solid var(--line)}ul{list-style:none;padding:0}
+li button{border:0;border-radius:0;text-align:left;overflow-wrap:anywhere}li button:first-child{flex:1}
+</style></head><body><main>
+<p><b>MuSick</b></p>
+<canvas id="cv" width="600" height="600" aria-hidden="true"></canvas>
+<h1 id="ti">Add your music</h1>
+<p id="ar">Songs stay on this device</p>
+<p id="ly"></p>
+<div class="r"><span id="t0">0:00</span><input type="range" id="sk" value="0" max="1000" aria-label="Position"><span id="t1">0:00</span></div>
+<div class="r"><button id="sh">Shuffle</button><button id="pv">Previous</button><button id="pp">Play</button><button id="nx">Next</button><button id="rp">Repeat</button></div>
+<div class="r"><label class="f">Add songs and lyrics<input type="file" id="fi" multiple accept="audio/*,.lrc"></label>
+<select id="sp" aria-label="Speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div>
+<div id="eq"></div>
+<input type="search" id="q" placeholder="Search songs" aria-label="Search songs">
+<div class="r"><button id="fv">Favorites only</button></div>
+<ul id="ls"></ul>
+</main>
+<script>
+const $=i=>document.getElementById(i),au=new Audio(),S=[],L={},E=[0,0,0];
+let cur=-1,sh=false,rp=false,fv=false,ctx,an,F,lines=[];
+const key=n=>n.replace(/\.[^.]+$/,'').toLowerCase();
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function graph(){
+ if(ctx){ctx.resume();return}
+ try{ctx=new AudioContext();let n=ctx.createMediaElementSource(au);
+ F=[['lowshelf',150],['peaking',1000],['highshelf',5000]].map(([t,f],i)=>{const b=ctx.createBiquadFilter();b.type=t;b.frequency.value=f;b.gain.value=E[i];n.connect(b);n=b;return b});
+ an=ctx.createAnalyser();an.fftSize=256;n.connect(an);an.connect(ctx.destination)}catch(e){}
+}
+function lrc(t){const o=[];for(const l of (t||'').split('\n')){const x=l.replace(/\[[^\]]*\]/g,'').trim();for(const m of l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))o.push([+m[1]*60+ +m[2],x])}return o.sort((a,b)=>a[0]-b[0])}
+function load(i){
+ cur=i;const s=S[i];graph();au.src=s.url;au.playbackRate=+$('sp').value;au.play().catch(()=>$('ar').textContent='This file can’t be played');
+ $('ti').textContent=s.title;$('ar').textContent=s.artist;lines=lrc(L[s.key]);
+ $('ly').textContent=lines.length?'':'Add a .lrc file with the same name for lyrics';list();
+}
+function step(d){if(!S.length)return;load(sh&&S.length>1?(cur+1+Math.floor(Math.random()*(S.length-1)))%S.length:(cur+d+S.length)%S.length)}
+function list(){
+ const q=$('q').value.toLowerCase();$('ls').textContent='';
+ S.forEach((s,i)=>{if((fv&&!s.fav)||!(s.title+s.artist).toLowerCase().includes(q))return;
+  const li=document.createElement('li'),a=document.createElement('button'),h=document.createElement('button');
+  a.textContent=s.title+(s.artist?', '+s.artist:'');a.className=i===cur?'on':'';a.onclick=()=>load(i);
+  h.textContent=s.fav?'♥':'♡';h.setAttribute('aria-label','Favorite');h.onclick=()=>{s.fav=!s.fav;list()};
+  li.append(a,h);$('ls').append(li)});
+}
+$('fi').onchange=async e=>{
+ for(const f of e.target.files){
+  if(/\.lrc$/i.test(f.name))L[key(f.name)]=await f.text();
+  else{const p=f.name.replace(/\.[^.]+$/,'').split(' - ');S.push({url:URL.createObjectURL(f),key:key(f.name),artist:p.length>1?p.shift():'',title:p.join(' - ')})}
+ }
+ if(cur<0&&S.length){$('ti').textContent='Ready to play';$('ar').textContent=S.length+' songs added'}
+ else if(cur>=0)lines=lrc(L[S[cur].key]);
+ list();
+};
+$('pp').onclick=()=>{if(cur<0){if(S.length)load(0)}else if(au.paused){graph();au.play()}else au.pause()};
+au.onplay=()=>$('pp').textContent='Pause';au.onpause=()=>$('pp').textContent='Play';
+au.onended=()=>rp?load(cur):step(1);
+au.ontimeupdate=()=>{const t=au.currentTime;$('t0').textContent=fmt(t);$('t1').textContent=fmt(au.duration);$('sk').value=t/au.duration*1000||0;
+ if(lines.length){const l=lines.filter(x=>x[0]<=t).pop();$('ly').textContent=l?l[1]:''}};
+$('sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+$('sh').onclick=e=>{sh=!sh;e.target.classList.toggle('on',sh)};
+$('rp').onclick=e=>{rp=!rp;e.target.classList.toggle('on',rp)};
+$('fv').onclick=e=>{fv=!fv;e.target.classList.toggle('on',fv);list()};
+$('q').oninput=list;$('sp').onchange=e=>au.playbackRate=+e.target.value;
+['Bass','Mid','Treble'].forEach((n,i)=>{const d=document.createElement('label');d.className='r';d.innerHTML=n+' <input type="range" min="-12" max="12" value="0">';d.lastChild.oninput=e=>{E[i]=+e.target.value;if(F)F[i].gain.value=E[i]};$('eq').append(d)});
+const g=$('cv').getContext('2d'),data=new Uint8Array(128);
+(function draw(){
+ if(an)an.getByteFrequencyData(data);
+ const c=getComputedStyle(document.documentElement);g.clearRect(0,0,600,600);g.lineWidth=6;g.lineCap='round';
+ for(let i=0;i<72;i++){const v=data[i<36?i:71-i]/255,a=i/72*6.283-1.571,r=170,R=r+10+v*110;
+  g.strokeStyle=c.getPropertyValue(v>.6?'--b':'--a');g.beginPath();g.moveTo(300+r*Math.cos(a),300+r*Math.sin(a));g.lineTo(300+R*Math.cos(a),300+R*Math.sin(a));g.stroke()}
+ requestAnimationFrame(draw);
+})();
+</script></body></html>
