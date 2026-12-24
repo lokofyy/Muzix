@@ -17,7 +17,100 @@ jobs:
       - name: Create Android project
         run: |
           mkdir -p android/app/src/main/java/app/musick android/app/src/main/assets
-          cp index.html android/app/src/main/assets/
+          cat > android/app/src/main/assets/index.html <<'END_HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MuSick</title><style>
+          :root{--h:265;color-scheme:dark;--bg:hsl(var(--h) 30% 8%);--c:hsl(var(--h) 25% 15%);--c2:hsl(var(--h) 35% 26%);--ink:hsl(var(--h) 50% 95%);--mu:hsl(var(--h) 20% 70%);--p:hsl(var(--h) 90% 80%);--on:hsl(var(--h) 60% 15%)}
+          :root.light{color-scheme:light;--bg:hsl(var(--h) 60% 98%);--c:hsl(var(--h) 45% 93%);--c2:hsl(var(--h) 65% 86%);--ink:hsl(var(--h) 40% 12%);--mu:hsl(var(--h) 15% 38%);--p:hsl(var(--h) 55% 42%);--on:#fff}
+          *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+          button,select,.f{font:inherit;border:0;background:var(--c2);color:var(--ink);border-radius:32px;padding:12px 20px}
+          section{padding:24px 16px 180px;display:none}section.show{display:block}
+          h1{font-size:2.6rem;font-weight:800;margin:8px 0 16px;letter-spacing:-.02em}
+          input[type=search]{width:100%;font:inherit;border:0;border-radius:32px;padding:16px 22px;background:var(--c);color:var(--ink)}
+          .row{display:flex;gap:14px;align-items:center;background:var(--c);border-radius:8px;margin:3px 0;padding:10px}
+          .row:first-child{border-radius:24px 24px 8px 8px}.row:last-child{border-radius:8px 8px 24px 24px}.row.on{background:var(--c2)}
+          .art{width:52px;height:52px;border-radius:16px;background:var(--c2) center/cover;flex:none;display:grid;place-items:center;font-size:1.4em;color:var(--p)}
+          .t{flex:1;min-width:0}.t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}small{color:var(--mu)}
+          .row button{background:none;padding:8px;font-size:1.3rem}
+          nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding:10px}
+          nav button{flex:1;background:none}nav button.on{background:var(--c2);font-weight:700}
+          #mini{position:fixed;bottom:78px;left:10px;right:10px;background:var(--p);color:var(--on);border-radius:32px;margin:0}#mini small{color:inherit}
+          #np{position:fixed;inset:0;background:var(--bg);padding:20px;overflow:auto;display:none;text-align:center;z-index:2}#np.show{display:block}
+          #big{width:min(80vw,340px);height:min(80vw,340px);margin:16px auto;border-radius:30% 70% 62% 38%/45% 40% 60% 55%;font-size:6rem;transition:border-radius .5s}
+          .playing #big{border-radius:44px}
+          h2{margin:8px 0 0;font-size:1.6rem}#ly{color:var(--p);min-height:3em;font-size:1.15rem}
+          .ctl{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0}
+          #pp{width:128px;height:96px;background:var(--p);color:var(--on);font-weight:700;transition:border-radius .3s}.playing #pp{border-radius:28px}
+          .on#sh,.on#rp,.on#lk{background:var(--p);color:var(--on)}
+          #wave{position:relative;height:36px}#wave svg{width:100%;height:36px}#wave input{position:absolute;inset:0;width:100%;opacity:0}
+          .card{background:var(--c);border-radius:28px;padding:18px;margin:10px 0}.card label{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:8px 0}
+          input[type=range]{flex:1;accent-color:var(--p)}.sw{width:48px;height:48px;padding:0;background:hsl(var(--h) 70% 65%)}
+          </style></head><body>
+          <section id="home" class="show"><h1>Songs</h1><input type="search" id="q" placeholder="Search songs or artists"><div class="ctl"><button id="all">Shuffle all</button></div><div id="ls"></div></section>
+          <section id="favs"><h1>Liked</h1><div id="fl"></div></section>
+          <section id="set"><h1>Settings</h1>
+          <div class="card">Color<div class="ctl" id="cols"></div><label>Light theme<input type="checkbox" id="lt"></label></div>
+          <div class="card">Equalizer<div id="eq"></div></div>
+          <div class="card"><label>Playback speed<select id="sp"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+          <div class="card"><label>Phone library<button id="scan">Rescan</button></label><label>Songs or .lrc lyrics<input type="file" id="fi" multiple accept="audio/*,.lrc" style="width:130px"></label></div></section>
+          <div class="row" id="mini" hidden><div class="art"></div><div class="t"><div></div><small></small></div><button id="mp">▶</button></div>
+          <nav><button data-s="home" class="on">Songs</button><button data-s="favs">Liked</button><button data-s="set">Settings</button></nav>
+          <div id="np"><button id="down">Close</button><div class="art" id="big">♪</div><h2 id="ti"></h2><small id="ar"></small><div id="ly"></div>
+          <div id="wave"><svg viewBox="0 0 300 36" preserveAspectRatio="none" fill="none" stroke-width="5" stroke-linecap="round"><path id="w0" stroke="var(--c2)"/><path id="w1" stroke="var(--p)"/></svg><input type="range" id="sk" max="1000" value="0" aria-label="Position"></div>
+          <div class="ctl"><small id="t0">0:00</small><span style="flex:1"></span><small id="t1">0:00</small></div>
+          <div class="ctl"><button id="pv">Prev</button><button id="pp">Play</button><button id="nx">Next</button></div>
+          <div class="ctl"><button id="sh">Shuffle</button><button id="lk">♡ Like</button><button id="rp">Repeat</button></div></div>
+          <script>
+          const $=i=>document.getElementById(i),au=new Audio(),L={},N=window.MuSick;
+          let S=[],cur=null,sh=false,rp=false,ctx,F,lines=[],req=0;
+          const get=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}},put=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){}};
+          const P=get('p',{h:265,lt:false,eq:[0,0,0],likes:[]});
+          const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+          const key=n=>(n||'').replace(/\.[^.]+$/,'').toLowerCase();
+          function theme(){document.documentElement.style.setProperty('--h',P.h);document.documentElement.classList.toggle('light',P.lt);put('p',P)}
+          function art(el,s){el.style.backgroundImage=s.art?`url(${s.art})`:'';el.textContent='♪'}
+          const liked=s=>P.likes.includes(s.key);
+          function like(s){P.likes=liked(s)?P.likes.filter(k=>k!==s.key):[...P.likes,s.key];put('p',P);render()}
+          function row(s){const r=document.createElement('div');r.className='row'+(s===cur?' on':'');r.innerHTML='<div class="art"></div><div class="t"><div></div><small></small></div><button></button>';
+           art(r.children[0],s);r.querySelector('.t div').textContent=s.title;r.querySelector('small').textContent=s.artist;
+           const b=r.lastChild;b.textContent=liked(s)?'♥':'♡';b.onclick=e=>{e.stopPropagation();like(s)};r.onclick=()=>play(s);return r}
+          function render(){const q=$('q').value.toLowerCase();
+           $('ls').replaceChildren(...S.filter(s=>(s.title+s.artist).toLowerCase().includes(q)).map(row));
+           $('fl').replaceChildren(...S.filter(liked).map(row));
+           if(!S.length)$('ls').textContent='No songs yet. Allow music access, then tap Rescan in Settings.';
+           if(cur)$('lk').classList.toggle('on',liked(cur))}
+          function scan(){if(!N)return render();const j=N.songs();if(j===null){N.ask();return render()}
+           S=JSON.parse(j).map(x=>({id:x.id,key:key(x.file),title:x.title,artist:x.artist,art:'https://musick.local/art/'+x.album}));render()}
+          function graph(){if(ctx){ctx.resume();return}try{ctx=new AudioContext();let n=ctx.createMediaElementSource(au);
+           F=[['lowshelf',150],['peaking',1000],['highshelf',5000]].map(([t,f],i)=>{const b=ctx.createBiquadFilter();b.type=t;b.frequency.value=f;b.gain.value=P.eq[i];n.connect(b);n=b;return b});n.connect(ctx.destination)}catch(e){}}
+          async function play(s){const me=++req;cur=s;graph();au.pause();
+           $('ti').textContent=s.title;$('ar').textContent=s.artist;art($('big'),s);
+           const m=$('mini');m.hidden=false;art(m.children[0],s);m.querySelector('.t div').textContent=s.title;m.querySelector('small').textContent=s.artist;
+           lines=[];for(const l of (L[s.key]||'').split('\n')){const x=l.replace(/\[[^\]]*\]/g,'').trim();for(const a of l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))lines.push([+a[1]*60+ +a[2],x])}lines.sort((a,b)=>a[0]-b[0]);
+           $('ly').textContent='';render();
+           try{if(!s.url){const u=URL.createObjectURL(await(await fetch('https://musick.local/song/'+s.id)).blob());if(me!==req)return;if(S.old)URL.revokeObjectURL(S.old);S.old=u;au.src=u}else au.src=s.url;
+           au.playbackRate=+$('sp').value;await au.play()}catch(e){if(me===req)$('ly').textContent='This song can’t be played'}}
+          function step(d){if(!S.length)return;let i=S.indexOf(cur);i=sh?Math.floor(Math.random()*S.length):(i+d+S.length)%S.length;play(S[i])}
+          const toggle=()=>{if(!cur)return step(1);if(au.paused){graph();au.play()}else au.pause()};
+          function state(){document.body.classList.toggle('playing',!au.paused);$('pp').textContent=au.paused?'Play':'Pause';$('mp').textContent=au.paused?'▶':'❚❚'}
+          au.onplay=au.onpause=state;au.onended=()=>rp?(au.currentTime=0,au.play()):step(1);
+          function wave(f){let a='M3 18';for(let x=3;x<=297;x+=3)a+=` L${x} ${18+6*Math.sin(x/7)}`;$('w0').setAttribute('d',a);$('w1').setAttribute('d',a.split(' L').slice(0,Math.max(1,f*99|0)).join(' L'))}
+          au.ontimeupdate=()=>{const t=au.currentTime,f=t/au.duration||0;$('t0').textContent=fmt(t);$('t1').textContent=fmt(au.duration);$('sk').value=f*1000;wave(f);
+           const l=lines.filter(x=>x[0]<=t).pop();if(l)$('ly').textContent=l[1]};
+          $('sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+          $('pp').onclick=toggle;$('mp').onclick=e=>{e.stopPropagation();toggle()};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+          $('mini').onclick=()=>$('np').classList.add('show');$('down').onclick=()=>$('np').classList.remove('show');
+          function back(){const o=$('np').classList.contains('show');$('np').classList.remove('show');return o}
+          $('sh').onclick=()=>{sh=!sh;$('sh').classList.toggle('on',sh)};$('rp').onclick=()=>{rp=!rp;$('rp').classList.toggle('on',rp)};
+          $('lk').onclick=()=>cur&&like(cur);$('all').onclick=()=>{sh=true;$('sh').classList.add('on');step(1)};
+          $('q').oninput=render;$('scan').onclick=scan;$('sp').onchange=e=>au.playbackRate=+e.target.value;
+          document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section,nav button').forEach(x=>x.classList.remove('show','on'));$(b.dataset.s).classList.add('show');b.classList.add('on')});
+          [265,340,20,150,205].forEach(h=>{const b=document.createElement('button');b.className='sw';b.style.setProperty('--h',h);b.setAttribute('aria-label','Color '+h);b.onclick=()=>{P.h=h;theme()};$('cols').append(b)});
+          $('lt').checked=P.lt;$('lt').onchange=e=>{P.lt=e.target.checked;theme()};
+          ['Bass','Mid','Treble'].forEach((n,i)=>{const d=document.createElement('label');d.innerHTML=n+`<input type="range" min="-12" max="12" value="${P.eq[i]}">`;d.lastChild.oninput=e=>{P.eq[i]=+e.target.value;if(F)F[i].gain.value=P.eq[i];put('p',P)};$('eq').append(d)});
+          $('fi').onchange=async e=>{for(const f of e.target.files){if(/\.lrc$/i.test(f.name))L[key(f.name)]=await f.text();else S.push({key:key(f.name),title:f.name.replace(/\.[^.]+$/,''),artist:'Added file',url:URL.createObjectURL(f)})}render()};
+          theme();wave(0);scan();
+          </script></body></html>
+          END_HTML
           cd android
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -34,13 +127,15 @@ jobs:
               applicationId 'app.musick'
               minSdk 29
               targetSdk 34
-              versionCode 1
-              versionName '1.0'
+              versionCode 2
+              versionName '2.0'
             }
           }
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
             <application android:label="MuSick" android:theme="@android:style/Theme.DeviceDefault.DayNight">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
@@ -55,26 +150,74 @@ jobs:
           cat > app/src/main/java/app/musick/MainActivity.java <<'EOF'
           package app.musick;
 
+          import android.Manifest;
           import android.app.Activity;
+          import android.content.ContentUris;
           import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.database.Cursor;
+          import android.graphics.Bitmap;
           import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.provider.MediaStore;
+          import android.util.Size;
+          import android.view.Window;
           import android.webkit.*;
+          import java.io.*;
+          import org.json.*;
 
           public class MainActivity extends Activity {
             private ValueCallback<Uri[]> picker;
+            private WebView w;
+
+            private String perm() {
+              return Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_AUDIO : Manifest.permission.READ_EXTERNAL_STORAGE;
+            }
 
             @Override protected void onCreate(Bundle b) {
               super.onCreate(b);
-              WebView w = new WebView(this);
+              requestWindowFeature(Window.FEATURE_NO_TITLE);
+              w = new WebView(this);
               w.getSettings().setJavaScriptEnabled(true);
+              w.getSettings().setDomStorageEnabled(true);
               w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              w.addJavascriptInterface(new Object() {
+                @JavascriptInterface public void ask() {
+                  runOnUiThread(() -> requestPermissions(new String[]{perm()}, 2));
+                }
+                @JavascriptInterface public String songs() {
+                  if (checkSelfPermission(perm()) != PackageManager.PERMISSION_GRANTED) return null;
+                  JSONArray all = new JSONArray();
+                  String[] cols = {"_id", "title", "artist", "album_id", "_display_name"};
+                  try (Cursor c = getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, cols, "is_music != 0", null, "title COLLATE NOCASE")) {
+                    while (c != null && c.moveToNext()) {
+                      all.put(new JSONObject().put("id", c.getLong(0)).put("title", c.getString(1))
+                          .put("artist", c.getString(2)).put("album", c.getLong(3)).put("file", c.getString(4)));
+                    }
+                  } catch (Exception e) { return "[]"; }
+                  return all.toString();
+                }
+              }, "MuSick");
               w.setWebViewClient(new WebViewClient() {
                 @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                  if (!"https://musick.local/index.html".equals(r.getUrl().toString())) return null;
+                  Uri u = r.getUrl();
+                  if (!"musick.local".equals(u.getHost())) return null;
                   try {
-                    return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
-                  } catch (java.io.IOException e) { return null; }
+                    String p = u.getPath();
+                    if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+                    long id = Long.parseLong(u.getLastPathSegment());
+                    if (p.startsWith("/song/")) {
+                      Uri song = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id);
+                      return new WebResourceResponse("audio/mpeg", null, getContentResolver().openInputStream(song));
+                    }
+                    Uri album = ContentUris.withAppendedId(MediaStore.Audio.Albums.EXTERNAL_CONTENT_URI, id);
+                    ByteArrayOutputStream o = new ByteArrayOutputStream();
+                    getContentResolver().loadThumbnail(album, new Size(512, 512), null).compress(Bitmap.CompressFormat.PNG, 100, o);
+                    return new WebResourceResponse("image/png", null, new ByteArrayInputStream(o.toByteArray()));
+                  } catch (Exception e) {
+                    return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+                  }
                 }
               });
               w.setWebChromeClient(new WebChromeClient() {
@@ -91,6 +234,14 @@ jobs:
               });
               setContentView(w);
               w.loadUrl("https://musick.local/index.html");
+            }
+
+            @Override public void onRequestPermissionsResult(int req, String[] p, int[] res) {
+              w.evaluateJavascript("if(" + (res.length > 0 && res[0] == 0) + ")scan()", null);
+            }
+
+            @Override public void onBackPressed() {
+              w.evaluateJavascript("back()", open -> { if (!"true".equals(open)) finish(); });
             }
 
             @Override protected void onActivityResult(int req, int res, Intent d) {
