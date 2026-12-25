@@ -15,10 +15,12 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Create Android project
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
         run: |
           mkdir -p android/app/src/main/java/app/musick android/app/src/main/assets
           cat > android/app/src/main/assets/index.html <<'END_HTML'
-          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MuSick</title><style>
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muzix</title><style>
           :root{--h:265;color-scheme:dark;--bg:#000;--c:#0f0f12;--c2:#1c1b21;--ink:#f6f4fa;--mu:#9b98a6;--p:hsl(var(--h) 90% 78%);--on:#000}
           :root.light{color-scheme:light;--bg:#fbfaff;--c:#f0eef7;--c2:#e4e0f0;--ink:#15121f;--mu:#605c70;--p:hsl(var(--h) 55% 42%);--on:#fff}
           *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -53,19 +55,30 @@ jobs:
           :root.dim{--bg:#121218;--c:#1b1b24;--c2:#292935}
           @font-face{font-family:AppFont;src:url(/font.ttf);font-weight:300 900;font-display:swap}.appfont body{font-family:AppFont,system-ui,sans-serif}
           html,body{overscroll-behavior:none}section{padding-bottom:96px}body.playing-mini section{padding-bottom:172px}
-          .sb{position:sticky;top:0;z-index:1;padding:10px 16px;margin:-10px -16px 8px;background:linear-gradient(var(--bg) 35%,transparent)}.sb #q{margin:0;display:block}.sb svg{top:24px;right:36px}
+          :root{--c:color-mix(in srgb,var(--c2) 55%,var(--bg))}:root.dim{--bg:color-mix(in srgb,var(--p) 7%,#111115);--c:color-mix(in srgb,var(--c2) 70%,var(--bg))}:root.light{--bg:color-mix(in srgb,var(--p) 9%,#fff);--c:color-mix(in srgb,var(--c2) 60%,var(--bg))}
+          h1{color:var(--p)}
+          .sb{position:sticky;top:0;z-index:1;padding:8px 16px;margin:-8px -16px 6px;background:var(--bg)}.sb #q{margin:0;display:block;padding:11px 48px 11px 18px;font-size:.95rem}.sb svg{width:20px;height:20px;top:19px;right:32px}
           /* translucent = see-through, frosted = blurred glass; each works alone or together */
-          .clear nav,.clear #mini,.clear #menu,.clear #q{background:color-mix(in srgb,var(--c2) 76%,transparent)}
-          .clear .card,.clear #np .ctl>button:not(#pp){background:color-mix(in srgb,var(--c2) 48%,transparent)}
-          .clear body{background:radial-gradient(circle at 15% 8%,color-mix(in srgb,var(--p) 30%,transparent),transparent 55%) fixed,radial-gradient(circle at 90% 75%,color-mix(in srgb,var(--p) 18%,transparent),transparent 50%) fixed,var(--bg)}
-          .frost nav,.frost #mini,.frost #menu,.frost #q{background-color:color-mix(in srgb,var(--c2) 80%,transparent);backdrop-filter:blur(28px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-          .frost.clear nav,.frost.clear #mini,.frost.clear #menu,.frost.clear #q{background-color:color-mix(in srgb,var(--c2) 52%,transparent)}
+          .clear nav,.clear #mini{background-color:color-mix(in srgb,var(--c2) 84%,transparent)}
+          .clear .card{background-color:color-mix(in srgb,var(--c2) 40%,transparent)}
+          .clear #np .top .ico{background-color:color-mix(in srgb,var(--c2) 42%,transparent)}
+          .clear #panel .ctl>button:not(#pp),.clear .mid .ico:not(.on){background-color:color-mix(in srgb,var(--ink) 10%,transparent)}
+          .frost nav,.frost #mini,.frost #menu,.frost #np .top .ico,.frost #panel .ctl>button:not(#pp),.frost .mid .ico:not(.on){background-color:color-mix(in srgb,var(--c2) 80%,transparent);backdrop-filter:blur(28px) saturate(1.6);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+          .frost.clear nav,.frost.clear #mini,.frost.clear #menu,.frost.clear #np .top .ico,.frost.clear #panel .ctl>button:not(#pp),.frost.clear .mid .ico:not(.on){background-color:color-mix(in srgb,var(--c2) 42%,transparent)}
           .frost .card{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-          .frost nav,.frost #mini,.frost #menu,.frost .card{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
-          #np{overflow:hidden;padding:10px 24px 20px;gap:12px}
-          #bgart{position:absolute;inset:0;background:center/cover;transform:scale(1.5);filter:blur(60px) saturate(1.5);opacity:0;z-index:-1}.frost #bgart{opacity:.45}.light.frost #bgart{opacity:.3}
-          #bgart::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 82%)}
-          .top{display:flex;justify-content:space-between}
+          .frost nav,.frost #mini,.frost #menu{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+          #np{overflow:hidden;padding:10px 16px 14px;gap:12px}
+          #np{--a1:var(--p);--a2:var(--c2)}#bgart{position:absolute;inset:0;overflow:hidden;z-index:-1}#bgart::before,#bgart::after{content:'';position:absolute}#bgart::after{inset:0}
+          .pb-blur #bgart::before{inset:-30%;background:var(--art,none) center/cover;filter:blur(60px) saturate(1.7);opacity:.75}.light.pb-blur #bgart::before{opacity:.45}
+          .pb-blur #bgart::after{background:linear-gradient(var(--top),transparent 24%,transparent 60%,var(--bottom))}
+          .pb-grad #bgart::after{background:linear-gradient(var(--top),color-mix(in srgb,var(--a2) 55%,var(--bg)) 55%,var(--bottom))}
+          #panel{padding:0 8px;display:flex;flex-direction:column;gap:12px;flex:none}
+          .mid .ico{width:64px;height:50px;border-radius:16px;background:var(--c2);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}.mid .ico.on{background:var(--p);color:var(--on)}.mid{gap:14px!important}
+          #scrim{position:fixed;inset:0;z-index:3;background:#000a;touch-action:none}
+          #menu{z-index:4;left:8px;right:8px;bottom:8px;padding:10px 12px 12px;box-shadow:0 -8px 40px #0008;background:var(--c)}#menu .handle{display:block;width:40px;height:4px;border-radius:4px;background:var(--mu);margin:0 auto 8px}
+          #menu .head{padding:6px 4px 12px}#menu .head .art{width:64px;height:64px}#menu .head b{margin:0;font-size:1.15rem}#menu .head small{display:block}
+          #menu button{display:flex;align-items:center;gap:14px;background:var(--c2);border-radius:8px;margin-top:4px;padding:15px 18px}#menu #m1{border-radius:22px 22px 8px 8px}#menu #m2{border-radius:8px 8px 22px 22px}#menu #m3{justify-content:center;background:none;margin-top:6px}
+          .top{display:flex;justify-content:space-between}.ico{border-radius:18px}
           .ico{background:none;width:52px;height:52px;padding:0;display:grid;place-items:center}.ico.on{background:var(--c2);color:var(--p)}
           #stage{flex:1;min-height:0;height:auto;max-width:420px;display:flex;align-items:center;justify-content:center}
           #big{height:auto;aspect-ratio:1;max-height:100%;width:min(100%,46vh);border-radius:28px;box-shadow:0 20px 50px #0008}
@@ -83,35 +96,37 @@ jobs:
           <section id="home" class="show"><h1>Songs</h1><div class="sb"><input type="search" id="q" placeholder="Search songs or artists"><svg class="i" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.300l5.3 5.300 1.400-1.400-5.3-5.300A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg></div><div id="empty" class="card" hidden><p id="why"></p><button id="allow">Allow music access</button></div><div id="ls"></div></section>
           <section id="set"><h1>Settings</h1>
           <div class="card"><h3>Theme</h3><div class="seg" data-k="light"><button data-v="">AMOLED</button><button data-v="dim">Dark</button><button data-v="1">Light</button></div><h4>Translucent (see-through)</h4><div class="seg" data-k="clear"><button data-v="1">On</button><button data-v="">Off</button></div><h4>Frosted (blur)</h4><div class="seg" data-k="frost"><button data-v="1">On</button><button data-v="">Off</button></div></div>
+          <div class="card"><h3>Player background</h3><div class="seg" data-k="bg"><button data-v="blur">Cover blur</button><button data-v="grad">Gradient</button><button data-v="solid">Solid</button></div></div>
           <div class="card"><h3>Font</h3><div class="seg" data-k="font"><button data-v="">System font</button><button data-v="app">App font</button></div></div>
           <div class="card"><h3>Accent color</h3><div id="cols"></div></div>
           <div class="card"><h3>Equalizer</h3><div class="seg" data-k="eqon"><button data-v="1">On</button><button data-v="">Off</button></div><div id="eq"></div><button id="flat">Reset</button></div>
           <div class="card"><h3>Lyrics</h3><h4>Text size</h4><div class="seg" data-k="size"><button data-v="1.3rem">Small</button><button data-v="1.75rem">Medium</button><button data-v="2.2rem">Large</button></div><h4>Alignment</h4><div class="seg" data-k="align"><button data-v="left">Left</button><button data-v="center">Center</button></div><h4>Blur other lines</h4><div class="seg" data-k="blur"><button data-v="1">On</button><button data-v="">Off</button></div></div></section>
           <div class="row" id="mini" hidden><div class="art"></div><div class="t"><b></b><small></small></div><button id="mp"></button></div>
           <nav><button data-s="home" class="on">Songs</button><button data-s="set">Settings</button></nav>
-          <div id="menu" hidden><b id="mt"></b><p id="mi"></p><button id="m1">Play now</button><button id="m2">Play next</button><button id="m3">Close menu</button></div>
+          <div id="scrim" hidden></div><div id="menu" hidden><i class="handle"></i><div class="row head"><div class="art" id="ma"></div><div class="t"><b id="mt"></b><small id="mi"></small></div></div><button id="m1"></button><button id="m2"></button><button id="m3">Close</button></div>
           <div id="np"><div id="bgart"></div><div class="top"><button class="ico" id="cl" aria-label="Close player"></button><span style="margin-left:auto"></span><button class="ico" id="lb" aria-label="Lyrics"></button></div>
           <div id="stage"><div class="art" id="big"></div><div id="ly" hidden></div></div>
-          <div class="t" style="flex:none"><h2 id="ti"></h2><small id="ar"></small></div>
+          <div id="panel"><div class="t" style="flex:none"><h2 id="ti"></h2><small id="ar"></small></div>
           <div><input type="range" id="sk" max="1000" value="0" aria-label="Position">
           <div class="ctl"><small id="t0">0:00</small><small id="t1">0:00</small></div></div>
           <div class="ctl main"><button id="pv" aria-label="Previous"></button><button id="pp" aria-label="Play or pause"></button><button id="nx" aria-label="Next"></button></div>
-          <div class="mid"><button class="ico" id="sh" aria-label="Shuffle"></button><button class="ico" id="rp" aria-label="Repeat"></button></div></div>
+          <div class="mid"><button class="ico" id="sh" aria-label="Shuffle"></button><button class="ico" id="rp" aria-label="Repeat"></button></div></div></div>
           <script>
           const $=i=>document.getElementById(i),au=new Audio(),N=window.MuSick;
           let S=[],cur=null,sh=false,rp=false,ctx,F,lines=[],req=0,asked=false,old,at;
           const follow=()=>{if(at&&!$('ly').hidden)$('ly').scrollTo({top:at.el.offsetTop-$('ly').clientHeight*.3,behavior:'smooth'})};
-          const P={h:'sys',light:'',frost:'1',clear:'1',font:'',eqon:'1',size:'1.75rem',align:'left',blur:'1',eq:[0,0,0]};try{Object.assign(P,JSON.parse(localStorage.p))}catch(e){}
+          const P={h:'sys',light:'',frost:'1',clear:'1',bg:'blur',font:'',eqon:'1',size:'1.75rem',align:'left',blur:'1',eq:[0,0,0]};try{Object.assign(P,JSON.parse(localStorage.p))}catch(e){}
           const save=()=>{try{localStorage.p=JSON.stringify(P)}catch(e){}};
           const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,PLAY=ic('M8 5v14l11-7z'),PAUSE=ic('M6 19h4V5H6v14zm8-14v14h4V5h-4z');
           const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
           function art(el,s){el.textContent='♪';const i=new Image();i.loading='lazy';i.alt='';i.onerror=()=>i.remove();i.src=s.art;el.append(i)}
           function row(s){const r=document.createElement('div');r.className='row'+(s===cur?' on':'');r.innerHTML='<div class="art"></div><div class="t"><b></b><small></small></div><button class="more" aria-label="Song options">⋮</button>';
            art(r.firstChild,s);r.querySelector('b').textContent=s.title;r.querySelector('small').textContent=s.artist;r.onclick=()=>play(s);r.lastChild.onclick=e=>{e.stopPropagation();menu(s)};return r}
-          let picked,nxt;function menu(s){picked=s;$('mt').textContent=s.title;$('mi').textContent=s.artist;$('menu').hidden=false}
+          let picked,nxt;function menu(s){picked=s;art($('ma'),s);$('mt').textContent=s.title;$('mi').textContent=s.artist;$('menu').hidden=$('scrim').hidden=false}
+          const closeMenu=()=>{$('menu').hidden=$('scrim').hidden=true};
           function render(){const q=$('q').value.toLowerCase();$('ls').replaceChildren(...S.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)).map(row))}
           function scan(){let why='';try{const j=N.songs();
-           if(j===null){why='MuSick needs permission to read the music on this phone.';if(!asked){asked=true;N.ask()}}
+           if(j===null){why='Muzix needs permission to read the music on this phone.';if(!asked){asked=true;N.ask()}}
            else{const a=JSON.parse(j);if(a.error)why='Couldn’t read your music: '+a.error;else{S=a.map(x=>({id:x.id,title:x.title,artist:x.artist,art:'https://musick.local/art/'+x.id}));if(cur)cur=S.find(s=>s.id===cur.id)||cur;if(!S.length)why='No music files were found on this phone.'}}
           }catch(e){why='Couldn’t read your music: '+e.message}
            $('empty').hidden=!why;$('why').textContent=why;render()}
@@ -132,11 +147,25 @@ jobs:
            lines.sort((a,b)=>a.t-b.t);lines=lines.filter((l,i)=>l.x||(lines[i+1]&&lines[i+1].t-l.t>8));at=null;$('ly').textContent='';$('ly').classList.toggle('synced',!!lines.length);
            if(lines.length)for(const l of lines){l.el=document.createElement('p');l.el.textContent=l.x||'♪';l.el.onclick=()=>au.currentTime=l.t;$('ly').append(l.el)}
            else $('ly').textContent=text.trim()||'This song has no embedded lyrics.';$('ly').scrollTop=0}
+          // colours: read them off the cover, then keep the status and navigation bars matching the screen
+          const cv=document.createElement('canvas');cv.width=cv.height=16;const cx=cv.getContext('2d',{willReadFrequently:true});
+          const rgb=c=>{cx.clearRect(0,0,16,16);cx.fillStyle=c;cx.fillRect(0,0,1,1);return [...cx.getImageData(0,0,1,1).data].slice(0,3)};
+          const hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+          const mix=(a,b,k)=>a.map((v,i)=>v*k+b[i]*(1-k));
+          let cover=null;
+          function sync(){const np=$('np'),css=getComputedStyle(document.body),lt=P.light==='1',bg=rgb(css.backgroundColor);
+           let top=bg,bot=bg;if(P.bg!=='solid'){const p=rgb(getComputedStyle(document.documentElement).getPropertyValue('--p')),c=cover||[p,p];top=mix(c[0],bg,lt?.45:.55);bot=mix(c[1],bg,lt?.15:.2)}
+           np.style.setProperty('--top',hex(top));np.style.setProperty('--bottom',hex(bot));
+           const open=np.classList.contains('show');if(N&&N.bars)N.bars(hex(open?top:bg),hex(open?bot:bg),lt)}
+          function tint(s){const i=new Image();i.onload=()=>{if(cur!==s)return;cx.drawImage(i,0,0,16,16);const d=cx.getImageData(0,0,16,16).data;
+            cover=[0,1].map(h=>{const sum=[0,0,0];let n=0;for(let p=h*512;p<h*512+512;p+=4){const a=[d[p],d[p+1],d[p+2]],w=(Math.max(...a)-Math.min(...a))/255+.08;a.forEach((v,k)=>sum[k]+=v*w);n+=w}return sum.map(v=>v/n)});
+            $('np').style.setProperty('--a1',hex(cover[0]));$('np').style.setProperty('--a2',hex(cover[1]));sync()};
+           i.onerror=()=>{if(cur!==s)return;cover=null;$('np').style.removeProperty('--a1');$('np').style.removeProperty('--a2');sync()};i.src=s.art}
           function graph(){if(ctx){ctx.resume();return}try{ctx=new AudioContext();let n=ctx.createMediaElementSource(au);
            F=[['lowshelf',150],['peaking',1000],['highshelf',5000]].map(([t,f],i)=>{const b=ctx.createBiquadFilter();b.type=t;b.frequency.value=f;b.gain.value=P.eqon?P.eq[i]:0;n.connect(b);n=b;return b});n.connect(ctx.destination)}catch(e){}}
           async function play(s){const me=++req;cur=s;graph();au.pause();
            $('ti').textContent=s.title;$('ar').textContent=s.artist;art($('big'),s);
-           const m=$('mini');m.hidden=false;document.body.classList.add('playing-mini');art(m.firstChild,s);m.querySelector('b').textContent=s.title;m.querySelector('small').textContent=s.artist;$('bgart').style.backgroundImage=`url(${s.art})`;lyrics('');render();
+           const m=$('mini');m.hidden=false;document.body.classList.add('playing-mini');art(m.firstChild,s);m.querySelector('b').textContent=s.title;m.querySelector('small').textContent=s.artist;$('bgart').style.setProperty('--art',`url(${s.art})`);tint(s);lyrics('');render();
            try{const blob=await(await fetch('https://musick.local/song/'+s.id)).blob(),buf=await blob.arrayBuffer();if(me!==req)return;
             try{lyrics(embedded(buf))}catch(e){}
             if(old)URL.revokeObjectURL(old);au.src=old=URL.createObjectURL(blob);await au.play()}
@@ -150,13 +179,13 @@ jobs:
           $('sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
           $('pv').innerHTML=ic('M6 6h2v12H6zm3.500 6l8.500 6V6z');$('nx').innerHTML=ic('M6 18l8.500-6L6 6v12zM16 6v12h2V6h-2z');
           $('pp').onclick=toggle;$('mp').onclick=e=>{e.stopPropagation();toggle()};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
-          function back(){if(!$('menu').hidden){$('menu').hidden=true;return true}const o=$('np').classList.contains('show');$('np').classList.remove('show');return o}
-          $('mini').onclick=()=>$('np').classList.add('show');$('cl').onclick=back;
+          function back(){if(!$('menu').hidden){closeMenu();return true}const o=$('np').classList.contains('show');$('np').classList.remove('show');sync();return o}
+          $('mini').onclick=()=>{$('np').classList.add('show');sync()};$('cl').onclick=back;
           let y0=null;$('stage').ontouchstart=e=>y0=$('ly').hidden?e.touches[0].clientY:null;
           $('np').ontouchend=e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)back();y0=null};
           $('sh').onclick=()=>{sh=!sh;$('sh').classList.toggle('on',sh)};$('rp').onclick=()=>{rp=!rp;$('rp').classList.toggle('on',rp)};
           $('lb').onclick=()=>{const show=$('ly').hidden;$('ly').hidden=!show;$('big').hidden=show;$('lb').classList.toggle('on',show);follow()};
-          $('q').oninput=render;$('m1').onclick=()=>{$('menu').hidden=true;play(picked)};$('m2').onclick=()=>{$('menu').hidden=true;nxt=picked};$('m3').onclick=()=>$('menu').hidden=true;$('allow').onclick=()=>{N.ask()};
+          $('q').oninput=render;$('m1').onclick=()=>{closeMenu();play(picked)};$('m2').onclick=()=>{closeMenu();nxt=picked};$('m3').onclick=$('scrim').onclick=closeMenu;$('m1').innerHTML=PLAY+'Play now';$('m2').innerHTML=ic('M6 6l8.500 6L6 18zM16 6h2v12h-2z')+'Play next';$('allow').onclick=()=>{N.ask()};
           document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section,nav button').forEach(x=>x.classList.remove('show','on'));$(b.dataset.s).classList.add('show');b.classList.add('on')});
           $('cl').innerHTML=ic('M16.590 8.590L12 13.170 7.410 8.590 6 10l6 6 6-6z');
           $('lb').innerHTML=ic('M3 5h11v2.4H3zM3 10.800h11v2.4H3zM3 16.600h8V19H3zM17 4h5v3.200h-2.600v9.300a3.200 3.200 0 11-2.400-3.100z');
@@ -164,9 +193,9 @@ jobs:
           $('rp').innerHTML=ic('M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z');
           function apply(){const r=document.documentElement;const sys=P.h==='sys',k=sys&&N&&N.colors();r.style.setProperty('--h',sys?265:P.h);
            if(k){const c=k.split(','),lt=P.light==='1';r.style.setProperty('--p',c[lt?1:0]);r.style.setProperty('--c2',c[lt?3:2])}else{r.style.removeProperty('--p');r.style.removeProperty('--c2')}r.style.setProperty('--ls',P.size);r.style.setProperty('--la',P.align);
-           r.classList.toggle('light',P.light==='1');r.classList.toggle('dim',P.light==='dim');r.classList.toggle('frost',!!P.frost);r.classList.toggle('clear',!!P.clear);r.classList.toggle('appfont',P.font==='app');$('eq').classList.toggle('off',!P.eqon);$('flat').disabled=!P.eqon;bars.forEach(f=>f());r.classList.toggle('blur',!!P.blur);
+           r.classList.toggle('light',P.light==='1');r.classList.toggle('dim',P.light==='dim');r.classList.toggle('frost',!!P.frost);r.classList.toggle('clear',!!P.clear);r.classList.toggle('appfont',P.font==='app');$('eq').hidden=$('flat').hidden=!P.eqon;for(const v of ['blur','grad','solid'])r.classList.toggle('pb-'+v,P.bg===v);bars.forEach(f=>f());r.classList.toggle('blur',!!P.blur);
            for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.classList.toggle('on',b.dataset.v===P[g.dataset.k]);
-           for(const b of $('cols').children)b.classList.toggle('on',b.dataset.v===String(P.h));save()}
+           for(const b of $('cols').children)b.classList.toggle('on',b.dataset.v===String(P.h));save();sync()}
           ['sys',265,340,20,150,205].forEach(h=>{const b=document.createElement('button');b.className='sw';b.dataset.v=h;if(h==='sys'){b.textContent='A';b.style.background='conic-gradient(#f7a,#fc6,#6da,#6bf,#a7f,#f7a)'}else b.style.setProperty('--h',h);b.setAttribute('aria-label',h==='sys'?'Follow wallpaper':'Color '+h);b.onclick=()=>{P.h=h;apply()};$('cols').append(b)});
           for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.onclick=()=>{P[g.dataset.k]=b.dataset.v;apply()};
           const bars=['Bass','Mid','Treble'].map((n,i)=>{const d=document.createElement('div');d.innerHTML=`<small></small><div class="bar" aria-label="${n}"><i></i></div><div>${n}</div>`;const bar=d.children[1];
@@ -185,6 +214,7 @@ jobs:
           echo "::notice::App icon made from $pic"
           res=android/app/src/main/res
           mkdir -p $res/drawable-nodpi $res/mipmap-anydpi-v26
+          command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
           convert "${pic}[0]" -auto-orient -background black -flatten -resize '300x300^' -gravity center -extent 300x300 -extent 432x432 -strip $res/drawable-nodpi/icon_art.png
           cat > $res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
@@ -205,7 +235,7 @@ jobs:
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
-          rootProject.name = 'MuSick'
+          rootProject.name = 'Muzix'
           include ':app'
           EOF
           cat > app/build.gradle <<'EOF'
@@ -217,16 +247,30 @@ jobs:
               applicationId 'app.musick'
               minSdk 29
               targetSdk 34
-              versionCode 7
-              versionName '7.0'
+              versionCode 1
+              versionName '0.1'
             }
           }
           EOF
+          # Sign every build with the same key, so a new APK installs over the old one
+          if [ -n "$SIGNING_KEY" ]; then
+            printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > app/debug.keystore
+            cat >> app/build.gradle <<'EOF'
+          android.signingConfigs.debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+          }
+          EOF
+          else
+            echo "::warning::SIGNING_KEY secret is missing, so this APK cannot update an installed one"
+          fi
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
             <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
-            <application android:label="MuSick" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <application android:label="Muzix" android:icon="@mipmap/ic_launcher" android:theme="@android:style/Theme.DeviceDefault.DayNight">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
                 <intent-filter>
@@ -248,12 +292,14 @@ jobs:
           import android.content.pm.PackageManager;
           import android.database.Cursor;
           import android.graphics.Bitmap;
+          import android.graphics.Color;
           import android.net.Uri;
           import android.media.MediaMetadataRetriever;
           import android.os.Build;
           import android.os.Bundle;
           import android.provider.MediaStore;
           import android.util.Size;
+          import android.view.View;
           import android.view.Window;
           import android.webkit.*;
           import java.io.*;
@@ -280,6 +326,15 @@ jobs:
                   StringBuilder out = new StringBuilder();
                   for (int id : ids) out.append(String.format("#%06X,", getColor(id) & 0xFFFFFF));
                   return out.toString();
+                }
+                @JavascriptInterface public void bars(String top, String bottom, boolean light) {
+                  runOnUiThread(() -> {
+                    try {
+                      getWindow().setStatusBarColor(Color.parseColor(top));
+                      getWindow().setNavigationBarColor(Color.parseColor(bottom));
+                      getWindow().getDecorView().setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+                    } catch (IllegalArgumentException ignored) { }
+                  });
                 }
                 @JavascriptInterface public void ask() {
                   runOnUiThread(() -> requestPermissions(new String[]{perm()}, 2));
@@ -356,5 +411,5 @@ jobs:
         run: gradle -p android assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: MuSick-apk
+          name: Muzix-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
