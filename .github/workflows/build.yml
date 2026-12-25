@@ -395,7 +395,7 @@ jobs:
               applicationId 'app.musick'
               minSdk 29
               targetSdk 34
-              versionCode ${{ github.run_number }}
+              versionCode 1
               versionName '0.1'
             }
           }
@@ -414,6 +414,7 @@ jobs:
           else
             echo "::warning::SIGNING_KEY secret is missing, so this APK cannot update an installed one"
           fi
+          sed -i "s/versionCode 1$/versionCode ${GITHUB_RUN_NUMBER:-1}/" app/build.gradle
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
