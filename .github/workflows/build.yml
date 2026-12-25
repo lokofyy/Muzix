@@ -126,25 +126,25 @@ jobs:
           .tg{width:54px;height:32px;border-radius:32px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;flex:none}.tg::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
           [aria-checked=true] .tg{background:var(--p)}[aria-checked=true] .tg::after{transform:translateX(22px);background:var(--on)}
           /* strong effects: translucent is nearly clear, frosted is a heavy blur */
-          .clear nav,.clear #mini,.clear #q{background-color:color-mix(in srgb,var(--c2) 28%,transparent)}.clear #menu{background:color-mix(in srgb,var(--c) 55%,transparent)}.clear #meta div{background:color-mix(in srgb,var(--c2) 40%,transparent)}
-          .clear .card{background-color:color-mix(in srgb,var(--c2) 18%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.clear #panel .ctl>button:not(#pp),.clear .mid .ico:not(.on){background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
           .frost nav,.frost #mini,.frost #q,.frost #menu,.frost #panel .ctl>button:not(#pp),.frost .mid .ico:not(.on){background-color:color-mix(in srgb,var(--c2) 62%,transparent);backdrop-filter:blur(70px) saturate(2.2);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent)}
           .frost .card{backdrop-filter:blur(70px) saturate(2.2);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-          .frost.clear nav,.frost.clear #mini,.frost.clear #q,.frost.clear #panel .ctl>button:not(#pp),.frost.clear .mid .ico:not(.on){background-color:color-mix(in srgb,var(--c2) 20%,transparent)}.frost.clear #menu{background:color-mix(in srgb,var(--c) 38%,transparent)}
           @font-face{font-family:F-fredoka;src:url(/font-fredoka.ttf);font-display:swap;font-weight:300 900}
           @font-face{font-family:F-playfairdisplay;src:url(/font-playfairdisplay.ttf);font-display:swap;font-weight:300 900}
-          @font-face{font-family:F-caveat;src:url(/font-caveat.ttf);font-display:swap;font-weight:300 900}
+          @font-face{font-family:F-comic;src:url(/font-comic.ttf);font-display:swap;font-weight:100 500}@font-face{font-family:F-comic;src:url(/font-comicbold.ttf);font-display:swap;font-weight:600 900}
           @font-face{font-family:F-jetbrainsmono;src:url(/font-jetbrainsmono.ttf);font-display:swap;font-weight:300 900}
-          [data-font=caveat] body *{font-size-adjust:.5}
           .fonts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fonts button{border-radius:18px;padding:14px 6px;font-weight:700}.fonts button.on{background:var(--p);color:var(--on)}
+          #mini button{background:none}#mini{touch-action:pan-y}
+          body{-webkit-text-stroke:var(--bold,0px) currentColor}#home h1{-webkit-text-stroke-color:transparent}
+          #ver{display:block;text-align:center;margin:20px 0 4px;font-size:.8rem;color:var(--p)}#boldv{color:var(--p)}#bold{width:100%}
           </style></head><body>
           <section id="home" class="show"><h1>Muzix</h1><div class="sb"><input type="search" id="q" placeholder="Search songs or artists"><svg class="i" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.300l5.3 5.300 1.400-1.400-5.3-5.300A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg></div><div id="empty" class="card" hidden><p id="why"></p><button id="allow">Allow music access</button></div><div id="ls"></div></section>
           <section id="set"><h1>Settings</h1>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.7-.8 1.7-1.7 0-.9-.7-1.2-.7-2 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3zM7 13a1.6 1.6 0 110-3.2A1.6 1.6 0 017 13zm3-4.5a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2zm5 0a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2z"/></svg></i><span class="tx"><b>Appearance</b><small>Theme, colors, effects, font</small></span></summary><div class="body"><h4>Theme</h4><div class="seg" data-k="light"><button data-v="">AMOLED</button><button data-v="dim">Dark</button><button data-v="1">Light</button></div><h4>Accent color</h4><div id="cols"></div><button class="line" role="switch" data-t="clear"><span>Translucent (see-through)</span><i class="tg"></i></button><button class="line" role="switch" data-t="frost"><span>Frosted (blur)</span><i class="tg"></i></button><h4>Font</h4><div class="fonts" data-k="font"><button data-v="" style="font-family:system-ui">System</button><button data-v="app" style="font-family:AppFont">Nunito</button><button data-v="fredoka" style="font-family:F-fredoka">Fredoka</button><button data-v="playfairdisplay" style="font-family:F-playfairdisplay">Playfair</button><button data-v="caveat" style="font-family:F-caveat">Caveat</button><button data-v="jetbrainsmono" style="font-family:F-jetbrainsmono">Mono</button></div><h4 id="fontnote" hidden>This font did not load on this build.</h4></div></details>
+          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.7-.8 1.7-1.7 0-.9-.7-1.2-.7-2 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3zM7 13a1.6 1.6 0 110-3.2A1.6 1.6 0 017 13zm3-4.5a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2zm5 0a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2z"/></svg></i><span class="tx"><b>Appearance</b><small>Theme, colors, effects, font</small></span></summary><div class="body"><h4>Theme</h4><div class="seg" data-k="light"><button data-v="">AMOLED</button><button data-v="dim">Dark</button><button data-v="1">Light</button></div><h4>Accent color</h4><div id="cols"></div><button class="line" role="switch" data-t="clear"><span>Translucent (see-through)</span><i class="tg"></i></button><button class="line" role="switch" data-t="frost"><span>Frosted (blur)</span><i class="tg"></i></button><h4>Text boldness <span id="boldv"></span></h4><input type="range" id="bold" min="0" max="8" step="1" aria-label="Text boldness"><h4>Font</h4><div class="fonts" data-k="font"><button data-v="" style="font-family:system-ui">System</button><button data-v="app" style="font-family:AppFont">Nunito</button><button data-v="fredoka" style="font-family:F-fredoka">Fredoka</button><button data-v="playfairdisplay" style="font-family:F-playfairdisplay">Playfair</button><button data-v="comic" style="font-family:F-comic">Comic</button><button data-v="jetbrainsmono" style="font-family:F-jetbrainsmono">Mono</button></div><h4 id="fontnote" hidden>This font did not load on this build.</h4></div></details>
           <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></i><span class="tx"><b>Home screen</b><small>Layout, covers, sorting</small></span></summary><div class="body"><h4>Layout</h4><div class="seg" data-k="view"><button data-v="1">List</button><button data-v="2">2 columns</button><button data-v="3">3 columns</button></div><h4>Cover shape</h4><div class="seg" data-k="shape"><button data-v="round">Rounded</button><button data-v="circle">Circle</button><button data-v="square">Square</button></div><h4>Sort by</h4><div class="seg" data-k="sort"><button data-v="title">Title</button><button data-v="artist">Artist</button><button data-v="new">Newest</button></div><button class="line" role="switch" data-t="names"><span>Show artist names</span><i class="tg"></i></button></div></details>
           <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span class="tx"><b>Player</b><small>Background style</small></span></summary><div class="body"><div class="seg" data-k="bg"><button data-v="blur">Cover blur</button><button data-v="grad">Gradient</button><button data-v="solid">Solid</button></div></div></details>
           <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zm4 4v2h8V8zm0 3.5v2h5v-2z"/></svg></i><span class="tx"><b>Lyrics</b><small>Size, alignment, timing</small></span></summary><div class="body"><h4>Text size</h4><div class="seg" data-k="size"><button data-v="1.3rem">Small</button><button data-v="1.75rem">Medium</button><button data-v="2.2rem">Large</button></div><h4>Alignment</h4><div class="seg" data-k="align"><button data-v="left">Left</button><button data-v="center">Center</button></div><h4>Timing</h4><div class="seg" data-k="lead"><button data-v="-0.2">Later</button><button data-v="0.35">Normal</button><button data-v="0.8">Earlier</button></div><button class="line" role="switch" data-t="blur"><span>Blur other lines</span><i class="tg"></i></button></div></details>
           <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M5 9h3v11H5zm5.500-5h3v16h-3zM16 12h3v8h-3z"/></svg></i><span class="tx"><b>Equalizer</b><small>Bass, mid, treble</small></span></summary><div class="body"><button class="line" role="switch" data-t="eqon"><span>Equalizer</span><i class="tg"></i></button><div id="eq"></div><button id="flat">Reset</button></div></details>
+          <small id="ver"></small>
           </section>
           <div class="row" id="mini" hidden><div class="art"></div><div class="t"><b></b><small></small></div><button id="mp"></button></div>
           <nav><button data-s="home" class="on">Songs</button><button data-s="set">Settings</button></nav>
@@ -160,9 +160,9 @@ jobs:
           const $=i=>document.getElementById(i),au=new Audio(),N=window.MuSick;
           let S=[],cur=null,sh=false,rp=false,ctx,F,lines=[],req=0,asked=false,old,at;
           const follow=()=>{if(at&&!$('ly').hidden)$('ly').scrollTo({top:at.el.offsetTop-$('ly').clientHeight*.3,behavior:'smooth'})};
-          const P={h:'sys',light:'',frost:'1',clear:'1',bg:'blur',font:'',eqon:'1',size:'1.75rem',lead:'0.35',view:'1',shape:'round',sort:'title',names:'1',align:'left',blur:'1',eq:[0,0,0]};try{Object.assign(P,JSON.parse(localStorage.p))}catch(e){}
+          const P={h:'sys',light:'',frost:'1',clear:'1',bg:'blur',font:'',eqon:'1',size:'1.75rem',lead:'0.35',view:'1',shape:'round',sort:'title',names:'1',bold:'0',align:'left',blur:'1',eq:[0,0,0]};try{Object.assign(P,JSON.parse(localStorage.p))}catch(e){}
           const save=()=>{try{localStorage.p=JSON.stringify(P)}catch(e){}};
-          const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,PLAY=ic('M8 5v14l11-7z'),PAUSE=ic('M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+          const ic=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`,PLAY='<svg class="i" viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:3.5;stroke-linejoin:round"><path d="M8.500 6.500v11l8.500-5.500z"/></svg>',PAUSE='<svg class="i" viewBox="0 0 24 24"><rect x="5.500" y="4.500" width="5" height="15" rx="2.500"/><rect x="13.500" y="4.500" width="5" height="15" rx="2.500"/></svg>';
           const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
           function art(el,s){el.textContent='♪';const i=new Image();i.loading='lazy';i.alt='';i.onerror=()=>i.remove();i.src=s.art;el.append(i)}
           function row(s){const r=document.createElement('div');r.className='row'+(s===cur?' on':'');r.innerHTML='<div class="art"></div><div class="t"><b></b><small></small></div><button class="more" aria-label="Song options">⋮</button>';
@@ -247,6 +247,7 @@ jobs:
           $('lb').innerHTML='<svg class="i" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M6 3.500h12A3 3 0 0121 6.500v8a3 3 0 01-3 3h-6l-4.500 3.500v-3.500H6a3 3 0 01-3-3v-8a3 3 0 013-3z"/><path d="M10.200 9.500c0 2-.7 3.200-2.200 4M16.200 9.500c0 2-.7 3.200-2.200 4"/><circle cx="9" cy="9.300" r="1.200" style="fill:currentColor"/><circle cx="15" cy="9.300" r="1.200" style="fill:currentColor"/></svg>';
           $('sh').innerHTML=ic('M10.590 9.170L5.410 4 4 5.410l5.170 5.170 1.420-1.410zM14.500 4l2.040 2.040L4 18.590 5.410 20 17.960 7.460 20 9.500V4h-5.500zm.33 9.410l-1.41 1.410 3.130 3.130L14.500 20H20v-5.500l-2.04 2.040-3.13-3.130z');
           $('rp').innerHTML=ic('M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z');
+          if(P.font==='caveat')P.font='comic';
           const HUES={265:'#8b5cf6',340:'#ec4899',20:'#f97316',150:'#22c55e',205:'#3b82f6'};if(HUES[P.h])P.h=HUES[P.h];
           const onColor=c=>{const [r,g,b]=rgb(c);return r*.299+g*.587+b*.114>150?'#000':'#fff'};
           function apply(){const r=document.documentElement,lt=P.light==='1',sys=P.h==='sys',w=N&&N.colors?N.colors():null,k=sys&&w;
@@ -255,7 +256,7 @@ jobs:
            r.style.setProperty('--on',onColor(r.style.getPropertyValue('--p')));r.style.setProperty('--ls',P.size);r.style.setProperty('--la',P.align);
            r.classList.toggle('light',P.light==='1');r.classList.toggle('dim',P.light==='dim');r.classList.toggle('frost',!!P.frost);r.classList.toggle('clear',!!P.clear);const ff=P.font==='app'?'AppFont':'F-'+P.font;r.classList.toggle('appfont',!!P.font);r.dataset.font=P.font;r.style.setProperty('--ff',ff);if(P.font)document.fonts.load('700 16px '+ff).then(f=>$('fontnote').hidden=f.length>0,()=>$('fontnote').hidden=false);else $('fontnote').hidden=true;$('eq').hidden=$('flat').hidden=!P.eqon;for(const v of ['blur','grad','solid'])r.classList.toggle('pb-'+v,P.bg===v);bars.forEach(f=>f());r.classList.toggle('blur',!!P.blur);
            for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.classList.toggle('on',b.dataset.v===P[g.dataset.k]);
-           for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-checked',!!P[b.dataset.t]);r.dataset.shape=P.shape;r.classList.toggle('noartist',!P.names);render();
+           for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-checked',!!P[b.dataset.t]);r.dataset.shape=P.shape;r.style.setProperty('--bold',P.bold/10+'px');$('bold').value=P.bold;$('boldv').textContent=+P.bold?'+'+P.bold:'Normal';r.classList.toggle('noartist',!P.names);render();
            for(const b of $('cols').children)b.classList.toggle('on',b.dataset.v===String(P.h));save();sync()}
           ['sys','#8b5cf6','#6366f1','#3b82f6','#06b6d4','#14b8a6','#22c55e','#84cc16','#eab308','#f97316','#ef4444','#ec4899'].forEach(h=>{const b=document.createElement('button');b.className='sw';b.dataset.v=h;const w=h==='sys'&&N&&N.colors?N.colors():null;b.style.setProperty('--sw',h==='sys'?(w?w.split(',')[0]:'#64748b'):h);if(h==='sys')b.textContent='A';b.setAttribute('aria-label',h==='sys'?'Follow wallpaper':'Color '+h);b.onclick=()=>{P.h=h;apply()};$('cols').append(b)});
           for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.onclick=()=>{P[g.dataset.k]=b.dataset.v;apply()};
@@ -268,13 +269,21 @@ jobs:
            const set=e=>{const r=bar.getBoundingClientRect();P.eq[i]=Math.round(Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height))*24-12);show();save()};
            bar.onpointerdown=e=>{bar.setPointerCapture(e.pointerId);set(e)};bar.onpointermove=e=>{if(bar.hasPointerCapture(e.pointerId))set(e)};show();$('eq').append(d);return show});
           $('flat').onclick=()=>{P.eq=[0,0,0];bars.forEach(f=>f());save()};
+          function dismiss(){req++;au.pause();cur=null;au.removeAttribute('src');au.load();$('mini').hidden=true;document.body.classList.remove('playing-mini');back();render();if(N&&N.stop)N.stop()}
+          let sx=null,dx=0;const mn=$('mini'),rest=()=>{mn.style.transform=mn.style.opacity=mn.style.transition=''};
+          mn.ontouchstart=e=>{sx=e.touches[0].clientX;dx=0;mn.style.transition='none'};
+          mn.ontouchmove=e=>{if(sx===null)return;dx=e.touches[0].clientX-sx;mn.style.transform=`translateX(${dx}px)`;mn.style.opacity=Math.max(.2,1-Math.abs(dx)/250)};
+          mn.ontouchend=mn.ontouchcancel=()=>{sx=null;const gone=Math.abs(dx)>90;dx=0;rest();if(gone)dismiss()};
+          $('bold').oninput=e=>{P.bold=e.target.value;apply()};
+          if(N&&N.version)$('ver').textContent=N.version();
           apply();state();scan();
           </script></body></html>
           END_HTML
           curl -fsSL --retry 3 -o android/app/src/main/assets/font.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf'
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-fredoka.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf'
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-playfairdisplay.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf'
-          curl -fsSL --retry 3 -o android/app/src/main/assets/font-caveat.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf'
+          curl -fsSL --retry 3 -o android/app/src/main/assets/font-comic.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/comicneue/ComicNeue-Regular.ttf'
+          curl -fsSL --retry 3 -o android/app/src/main/assets/font-comicbold.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/comicneue/ComicNeue-Bold.ttf'
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-jetbrainsmono.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf'
           # The app icon is stored here, so no picture needs to be uploaded
           res=android/app/src/main/res
@@ -359,7 +368,16 @@ jobs:
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
             <background android:drawable="@android:color/black"/>
             <foreground android:drawable="@drawable/icon_art"/>
+            <monochrome android:drawable="@drawable/icon_mono"/>
           </adaptive-icon>
+          EOF
+          mkdir -p $res/drawable
+          cat > $res/drawable/icon_mono.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#000" android:fillAlpha="0.4" android:pathData="M54,21.6a32.4,32.4 0 1,0 0.1,0zM54,39.9a14.1,14.1 0 1,1 -0.1,0z"/>
+            <path android:strokeColor="#000" android:strokeWidth="3" android:pathData="M54,41.5a12.5,12.5 0 1,0 0.1,0z"/>
+            <path android:fillColor="#000" android:strokeColor="#000" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M51,48.5L60,54L51,59.5z"/>
+          </vector>
           EOF
           cd android
           cat > settings.gradle <<'EOF'
@@ -377,7 +395,7 @@ jobs:
               applicationId 'app.musick'
               minSdk 29
               targetSdk 34
-              versionCode 1
+              versionCode ${{ github.run_number }}
               versionName '0.1'
             }
           }
@@ -427,6 +445,13 @@ jobs:
           public class PlayService extends Service {
             static Notification note;
             static Consumer<String> control;
+            static Runnable quit;
+
+            // swiping the app away from recent apps stops the music and removes the notification
+            @Override public void onTaskRemoved(Intent rootIntent) {
+              if (quit != null) quit.run();
+              stopSelf();
+            }
 
             @Override public int onStartCommand(Intent intent, int flags, int id) {
               String action = intent == null ? null : intent.getAction();
@@ -544,6 +569,11 @@ jobs:
               PendingIntent open = PendingIntent.getActivity(this, 0,
                   new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE);
               PlayService.control = this::js;
+              PlayService.quit = () -> {
+                w.evaluateJavascript("au.pause()", null);
+                stopNow();
+                finish();
+              };
               PlayService.note = new Notification.Builder(this, "play")
                   .setSmallIcon(android.R.drawable.ic_media_play)
                   .setContentTitle(title)
@@ -552,6 +582,7 @@ jobs:
                   .setContentIntent(open)
                   .setOnlyAlertOnce(true)
                   .setOngoing(playing)
+                  .setDeleteIntent(PendingIntent.getService(this, 4, new Intent(this, PlayService.class).setAction("dismiss()"), PendingIntent.FLAG_IMMUTABLE))
                   .setVisibility(Notification.VISIBILITY_PUBLIC)
                   .addAction(button(android.R.drawable.ic_media_previous, "Previous", "step(-1)", 1))
                   .addAction(button(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, playing ? "Pause" : "Play", "toggle()", 2))
@@ -567,11 +598,23 @@ jobs:
               }
             }
 
-            @Override protected void onDestroy() {
-              PlayService.control = null;
+            private void stopNow() {
               stopService(new Intent(this, PlayService.class));
               getSystemService(NotificationManager.class).cancel(1);
-              if (session != null) session.release();
+              if (session != null) {
+                session.setActive(false);
+                session.release();
+                session = null;
+              }
+              serving = false;
+              PlayService.note = null;
+            }
+
+            @Override protected void onDestroy() {
+              PlayService.control = null;
+              PlayService.quit = null;
+              stopNow();
+              w.destroy();
               super.onDestroy();
             }
 
@@ -637,6 +680,15 @@ jobs:
                   runOnUiThread(() -> {
                     try { showNow(title, artist, art, playing, (long) pos, (long) dur); } catch (Exception ignored) { }
                   });
+                }
+                @JavascriptInterface public void stop() {
+                  runOnUiThread(() -> stopNow());
+                }
+                @JavascriptInterface public String version() {
+                  try {
+                    android.content.pm.PackageInfo p = getPackageManager().getPackageInfo(getPackageName(), 0);
+                    return "Muzix version " + p.versionName + "  \u2022  build " + p.getLongVersionCode();
+                  } catch (Exception e) { return ""; }
                 }
                 @JavascriptInterface public void ask() {
                   runOnUiThread(() -> requestPermissions(new String[]{perm()}, 2));
