@@ -136,14 +136,29 @@ jobs:
           #mini button{background:none}#mini{touch-action:pan-y}
           body{-webkit-text-stroke:var(--bold,0px) currentColor}#home h1{-webkit-text-stroke-color:transparent}
           #ver{display:block;text-align:center;margin:20px 0 4px;font-size:.8rem;color:var(--p)}#boldv{color:var(--p)}#bold{width:100%}
+          /* 0.2 */
+          .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#home .hd h1{margin:0}#so{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%}
+          #home .sb{display:none;width:100%}#home.searching .sb{display:block}.sb svg{display:none}
+          body::before,body::after{content:'';position:fixed;left:0;right:0;z-index:1;pointer-events:none;backdrop-filter:blur(8px)}
+          body::before{top:0;height:36px;background:linear-gradient(var(--bg),transparent);-webkit-mask-image:linear-gradient(#000 40%,transparent)}
+          body::after{bottom:0;height:110px;background:linear-gradient(transparent,var(--bg));-webkit-mask-image:linear-gradient(transparent,#000 60%)}
+          nav,#mini,#np{z-index:2}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+          nav::before{content:'';position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 9px);border-radius:40px;background:var(--p);transition:transform .45s cubic-bezier(.34,1.3,.5,1)}
+          nav:has(button:last-child.on)::before{transform:translateX(calc(100% + 6px))}
+          nav button,nav button.on{position:relative;background:none!important;transition:color .3s}
+          section.show{animation:in .3s ease}@keyframes in{from{opacity:0}}
+          #set h1{text-align:left}#set h2{font-size:1rem;color:var(--p);margin:20px 8px 8px}#set .card{margin:0;padding:16px}#set .card h4:first-child{margin-top:0}
+          #cols{display:block}#cols button{width:100%}#cols button.on{background:var(--p);color:var(--on)}
+          #hue{-webkit-appearance:none;width:100%;height:18px;border-radius:9px;margin:16px 0;background:linear-gradient(90deg,#ffa8a8,#ffffa8,#a8ffa8,#a8ffff,#a8a8ff,#ffa8ff,#ffa8a8)}#hue::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--p);border:4px solid #fff}
+          #pre{display:flex;gap:6px;margin:8px 0}#pre button{flex:1}#eq{display:block}#eq label{display:flex;flex-wrap:wrap;justify-content:space-between;margin:14px 0}#eq span{width:auto}#eq input{width:100%}
           </style></head><body>
-          <section id="home" class="show"><h1>Muzix</h1><div class="sb"><input type="search" id="q" placeholder="Search songs or artists"><svg class="i" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.300l5.3 5.300 1.400-1.400-5.3-5.300A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg></div><div id="empty" class="card" hidden><p id="why"></p><button id="allow">Allow music access</button></div><div id="ls"></div></section>
+          <section id="home" class="show"><div class="hd"><h1>Muzix</h1><button id="so" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.300l5.3 5.300 1.400-1.400-5.3-5.300A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg></button></div><div class="sb"><input type="search" id="q" placeholder="Search songs or artists"><svg class="i" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105 14.300l5.3 5.300 1.400-1.400-5.3-5.300A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg></div><div id="empty" class="card" hidden><p id="why"></p><button id="allow">Allow music access</button></div><div id="ls"></div></section>
           <section id="set"><h1>Settings</h1>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.7-.8 1.7-1.7 0-.9-.7-1.2-.7-2 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4C21 6.6 17 3 12 3zM7 13a1.6 1.6 0 110-3.2A1.6 1.6 0 017 13zm3-4.5a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2zm5 0a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2z"/></svg></i><span class="tx"><b>Appearance</b><small>Theme, colors, effects, font</small></span></summary><div class="body"><h4>Theme</h4><div class="seg" data-k="light"><button data-v="">AMOLED</button><button data-v="dim">Dark</button><button data-v="1">Light</button></div><h4>Accent color</h4><div id="cols"></div><button class="line" role="switch" data-t="clear"><span>Translucent (see-through)</span><i class="tg"></i></button><button class="line" role="switch" data-t="frost"><span>Frosted (blur)</span><i class="tg"></i></button><h4>Text boldness <span id="boldv"></span></h4><input type="range" id="bold" min="0" max="8" step="1" aria-label="Text boldness"><h4>Font</h4><div class="fonts" data-k="font"><button data-v="" style="font-family:system-ui">System</button><button data-v="app" style="font-family:AppFont">Nunito</button><button data-v="fredoka" style="font-family:F-fredoka">Fredoka</button><button data-v="playfairdisplay" style="font-family:F-playfairdisplay">Playfair</button><button data-v="comic" style="font-family:F-comic">Comic</button><button data-v="jetbrainsmono" style="font-family:F-jetbrainsmono">Mono</button></div><h4 id="fontnote" hidden>This font did not load on this build.</h4></div></details>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></i><span class="tx"><b>Home screen</b><small>Layout, covers, sorting</small></span></summary><div class="body"><h4>Layout</h4><div class="seg" data-k="view"><button data-v="1">List</button><button data-v="2">2 columns</button><button data-v="3">3 columns</button></div><h4>Cover shape</h4><div class="seg" data-k="shape"><button data-v="round">Rounded</button><button data-v="circle">Circle</button><button data-v="square">Square</button></div><h4>Sort by</h4><div class="seg" data-k="sort"><button data-v="title">Title</button><button data-v="artist">Artist</button><button data-v="new">Newest</button></div><button class="line" role="switch" data-t="names"><span>Show artist names</span><i class="tg"></i></button></div></details>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i><span class="tx"><b>Player</b><small>Background style</small></span></summary><div class="body"><div class="seg" data-k="bg"><button data-v="blur">Cover blur</button><button data-v="grad">Gradient</button><button data-v="solid">Solid</button></div></div></details>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zm4 4v2h8V8zm0 3.5v2h5v-2z"/></svg></i><span class="tx"><b>Lyrics</b><small>Size, alignment, timing</small></span></summary><div class="body"><h4>Text size</h4><div class="seg" data-k="size"><button data-v="1.3rem">Small</button><button data-v="1.75rem">Medium</button><button data-v="2.2rem">Large</button></div><h4>Alignment</h4><div class="seg" data-k="align"><button data-v="left">Left</button><button data-v="center">Center</button></div><h4>Timing</h4><div class="seg" data-k="lead"><button data-v="-0.2">Later</button><button data-v="0.35">Normal</button><button data-v="0.8">Earlier</button></div><button class="line" role="switch" data-t="blur"><span>Blur other lines</span><i class="tg"></i></button></div></details>
-          <details class="card" name="set"><summary><i class="em"><svg class="i" viewBox="0 0 24 24"><path d="M5 9h3v11H5zm5.500-5h3v16h-3zM16 12h3v8h-3z"/></svg></i><span class="tx"><b>Equalizer</b><small>Bass, mid, treble</small></span></summary><div class="body"><button class="line" role="switch" data-t="eqon"><span>Equalizer</span><i class="tg"></i></button><div id="eq"></div><button id="flat">Reset</button></div></details>
+          <h2>Appearance</h2><div class="card"><h4>Theme</h4><div class="seg" data-k="light"><button data-v="">AMOLED</button><button data-v="dim">Dark</button><button data-v="1">Light</button></div><h4>Accent color</h4><div id="cols"><button data-v="sys">Match wallpaper</button></div><input type="range" id="hue" min="0" max="359" value="218" aria-label="Accent color"><button class="line" role="switch" data-t="clear"><span>Translucent (see-through)</span><i class="tg"></i></button><button class="line" role="switch" data-t="frost"><span>Frosted (blur)</span><i class="tg"></i></button><h4>Text boldness <span id="boldv"></span></h4><input type="range" id="bold" min="0" max="8" step="1" aria-label="Text boldness"><h4>Font</h4><div class="fonts" data-k="font"><button data-v="" style="font-family:system-ui">System</button><button data-v="app" style="font-family:AppFont">Nunito</button><button data-v="fredoka" style="font-family:F-fredoka">Fredoka</button><button data-v="playfairdisplay" style="font-family:F-playfairdisplay">Playfair</button><button data-v="comic" style="font-family:F-comic">Comic</button><button data-v="jetbrainsmono" style="font-family:F-jetbrainsmono">Mono</button></div><h4 id="fontnote" hidden>This font did not load on this build.</h4></div>
+          <h2>Home screen</h2><div class="card"><h4>Layout</h4><div class="seg" data-k="view"><button data-v="1">List</button><button data-v="2">2 columns</button><button data-v="3">3 columns</button></div><h4>Cover shape</h4><div class="seg" data-k="shape"><button data-v="round">Rounded</button><button data-v="circle">Circle</button><button data-v="square">Square</button></div><h4>Sort by</h4><div class="seg" data-k="sort"><button data-v="title">Title</button><button data-v="artist">Artist</button><button data-v="new">Newest</button></div><button class="line" role="switch" data-t="names"><span>Show artist names</span><i class="tg"></i></button></div>
+          <h2>Player</h2><div class="card"><div class="seg" data-k="bg"><button data-v="blur">Cover blur</button><button data-v="grad">Gradient</button><button data-v="solid">Solid</button></div></div>
+          <h2>Lyrics</h2><div class="card"><h4>Text size</h4><div class="seg" data-k="size"><button data-v="1.3rem">Small</button><button data-v="1.75rem">Medium</button><button data-v="2.2rem">Large</button></div><h4>Alignment</h4><div class="seg" data-k="align"><button data-v="left">Left</button><button data-v="center">Center</button></div><h4>Timing</h4><div class="seg" data-k="lead"><button data-v="-0.2">Later</button><button data-v="0.35">Normal</button><button data-v="0.8">Earlier</button></div><button class="line" role="switch" data-t="blur"><span>Blur other lines</span><i class="tg"></i></button></div>
+          <h2>Equalizer</h2><div class="card"><button class="line" role="switch" data-t="eqon"><span>Equalizer</span><i class="tg"></i></button><div id="pre"></div><div id="eq"></div><button id="flat">Reset</button></div>
           <small id="ver"></small>
           </section>
           <div class="row" id="mini" hidden><div class="art"></div><div class="t"><b></b><small></small></div><button id="mp"></button></div>
@@ -233,7 +248,8 @@ jobs:
           $('sk').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
           $('pv').innerHTML=ic('M6 6h2v12H6zm3.500 6l8.500 6V6z');$('nx').innerHTML=ic('M6 18l8.500-6L6 6v12zM16 6v12h2V6h-2z');
           $('pp').onclick=toggle;$('mp').onclick=e=>{e.stopPropagation();toggle()};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
-          function back(){if(!$('menu').hidden){closeMenu();return true}const o=$('np').classList.contains('show');$('np').classList.remove('show');sync();return o}
+          const find=o=>{$('home').classList.toggle('searching',o);if(o)$('q').focus();else{$('q').value='';render()}};$('so').onclick=()=>find(!$('home').classList.contains('searching'));
+          function back(){if($('menu').hidden&&!$('np').classList.contains('show')&&$('home').classList.contains('searching')){find(false);return true}if(!$('menu').hidden){closeMenu();return true}const o=$('np').classList.contains('show');$('np').classList.remove('show');sync();return o}
           $('mini').onclick=()=>{$('np').classList.add('show');sync()};$('cl').onclick=back;
           let y0=null;$('stage').ontouchstart=e=>y0=$('ly').hidden?e.touches[0].clientY:null;
           $('np').ontouchend=e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)back();y0=null};
@@ -258,16 +274,16 @@ jobs:
            for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.classList.toggle('on',b.dataset.v===P[g.dataset.k]);
            for(const b of document.querySelectorAll('[data-t]'))b.setAttribute('aria-checked',!!P[b.dataset.t]);r.dataset.shape=P.shape;r.style.setProperty('--bold',P.bold/10+'px');$('bold').value=P.bold;$('boldv').textContent=+P.bold?'+'+P.bold:'Normal';r.classList.toggle('noartist',!P.names);render();
            for(const b of $('cols').children)b.classList.toggle('on',b.dataset.v===String(P.h));save();sync()}
-          ['sys','#8b5cf6','#6366f1','#3b82f6','#06b6d4','#14b8a6','#22c55e','#84cc16','#eab308','#f97316','#ef4444','#ec4899'].forEach(h=>{const b=document.createElement('button');b.className='sw';b.dataset.v=h;const w=h==='sys'&&N&&N.colors?N.colors():null;b.style.setProperty('--sw',h==='sys'?(w?w.split(',')[0]:'#64748b'):h);if(h==='sys')b.textContent='A';b.setAttribute('aria-label',h==='sys'?'Follow wallpaper':'Color '+h);b.onclick=()=>{P.h=h;apply()};$('cols').append(b)});
+          $('cols').firstChild.onclick=()=>{P.h='sys';apply()};$('hue').value=(String(P.h).match(/^hsl\((\d+)/)||[0,218])[1];$('hue').oninput=e=>{P.h=`hsl(${e.target.value},100%,83%)`;apply()};
           for(const g of document.querySelectorAll('[data-k]'))for(const b of g.children)b.onclick=()=>{P[g.dataset.k]=b.dataset.v;apply()};
           for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{const k=b.dataset.t;P[k]=P[k]?'':'1';apply()};
           // keep the phone's media notification in step with the player
           const now=()=>{if(cur&&N&&N.now)N.now(cur.title||'',cur.artist||'',cur.id,!au.paused,au.currentTime*1000,(au.duration||0)*1000)};
           for(const e of ['playing','pause','seeked','durationchange'])au.addEventListener(e,now);
-          const bars=['Bass','Mid','Treble'].map((n,i)=>{const d=document.createElement('div');d.innerHTML=`<small></small><div class="bar" aria-label="${n}"><i></i></div><div>${n}</div>`;const bar=d.children[1];
-           const show=()=>{const v=P.eq[i];d.firstChild.textContent=(v>0?'+':'')+v+' dB';bar.firstChild.style.height=(v+12)/24*100+'%';if(F)F[i].gain.value=P.eqon?v:0};
-           const set=e=>{const r=bar.getBoundingClientRect();P.eq[i]=Math.round(Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height))*24-12);show();save()};
-           bar.onpointerdown=e=>{bar.setPointerCapture(e.pointerId);set(e)};bar.onpointermove=e=>{if(bar.hasPointerCapture(e.pointerId))set(e)};show();$('eq').append(d);return show});
+          const bars=['Bass','Mid','Treble'].map((n,i)=>{const d=document.createElement('label');d.innerHTML=`<span>${n}</span><small></small><input type="range" min="-12" max="12" aria-label="${n}">`;const r=d.lastChild;
+           const show=()=>{const v=P.eq[i];d.children[1].textContent=(v>0?'+':'')+v+' dB';r.value=v;if(F)F[i].gain.value=P.eqon?v:0};
+           r.oninput=()=>{P.eq[i]=+r.value;show();save()};show();$('eq').append(d);return show});
+          for(const [n,v] of [['Flat',[0,0,0]],['Bass',[6,0,0]],['Vocal',[-2,4,1]]]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{P.eq=[...v];bars.forEach(f=>f());save()};$('pre').append(b)}
           $('flat').onclick=()=>{P.eq=[0,0,0];bars.forEach(f=>f());save()};
           function dismiss(){req++;au.pause();cur=null;au.removeAttribute('src');au.load();$('mini').hidden=true;document.body.classList.remove('playing-mini');back();render();if(N&&N.stop)N.stop()}
           let sx=null,dx=0;const mn=$('mini'),rest=()=>{mn.style.transform=mn.style.opacity=mn.style.transition=''};
@@ -285,99 +301,43 @@ jobs:
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-comic.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/comicneue/ComicNeue-Regular.ttf'
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-comicbold.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/comicneue/ComicNeue-Bold.ttf'
           curl -fsSL --retry 3 -o android/app/src/main/assets/font-jetbrainsmono.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf'
-          # The app icon is stored here, so no picture needs to be uploaded
           res=android/app/src/main/res
-          mkdir -p $res/drawable-nodpi $res/mipmap-anydpi-v26
-          base64 -d > $res/drawable-nodpi/icon_art.jpg <<'EOF'
-          /9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/
-          2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAGwAbADASIAAhEBAxEB/8QA
-          HQABAQEBAQEAAwEAAAAAAAAAAAECBQMEBggJB//EAEQQAAIBAwMCAwUECAIHCQAAAAABEQIDIQQxQRJRBWFxBgcTIoEyQlKRCBQjYqGxwdFyszM4VXWCkuEV
-          FhgkNENEU1T/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EAB4RAQEBAAIDAQEBAAAAAAAAAAABEQIhAxIxUUFh/9oADAMBAAIRAxEAPwD9KwAep5wAAAAA
-          EAACQUAEoJEFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAx2AAAQAAgbAANgAAAAAAAAAAAAAAAAAA4AWwAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-          AAAAAAAAAAAAAABZAAAAAAAAAAAAAAAAAAAAACNwE5AoAAAAAAAAAAAAACFAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAJgAAoAEAoAAAAAAAAACAACiUAAASclJ
-          yA32Kth9AAI4eCkjIBeRQAAAAkFAAAAAIyAAIUAFsAABCgAAAAAAAAATJQAAAECKsiAAAAnBQAAAAmGEkUAAABMSUiUblAAAAABoFSIXgDKZSLZhbAUAAASc
-          FEgAAACSUAAAAJJQAAAAAAAAAIUAFgEAoIUAUhBiLwAAQAJPYKoAWQCNbSZEsJi8kEgKFUeRBDCKQAKAAAAAAHAkAAPIAWSfxBJBVuUiKUYKRNbFADgACLJQ
-          AAAAcAAAQoAiRQAAAAJQAoYAAABAB6Uaa/Xno6V3qwB5cg+2jRUR89VT9MH0UaezR9m3TPmpZRy1Lwk36GlavPa1W/odbiCSogiOZ+rX2v8AQ1EWm1H/ANNR
-          1dhL7IGuT8K8t7VS+hlprdNep14xJMRlgjkpJkOnVatV/at0/TB5VaGhy7dxp9nkGviRdj0r0163vT1LvTk8iqAAgAsYIBAUAAAAAAAFjBAAShAJryAQMQWR
-          iAIAXYmgtikTkpYMQigCAAAABEBQAABCoAAAAGYAAAAXBAbtWbl6qKVC5q4QGJPezpblebj6F25PptWLdnKXVV3Z6CIzbs27U9FOe7yz0kytjVKKqx2G24nG
-          5Jh7ERZC3kzwbWwVeDOS7Ik+QQfYyINxgqs0pchqGacdLiJMkTGZZKrNq6n1057rc0lnJvZBXwXdJXbmq3867cnzysqDqVVcHjcsW7ylqKvxIuJj4JcA3cs1
-          2qoqyuKlszBFVbDgnAkJgAAqggQTFDIgFXAhdiDIQAQ/MgqiCADFVblItylGQAAAAEjBQAAA4AAsEAAABALGCACFPq0ul6/2l1fLuqXz5gY0+kqurrrlUcd2
-          dCmmminppSSXY1ysmXioCOnsZSNw95IqYY0EmkXMF+olREAZBYhwIQF6cYH3ZKtn5EmUBkJeRYLzsBEoLjkTgbgZyIzsaSyIAiQe0AdL7gZgnS3sbSL09sFT
-          WPhqqh01qU90fFf0lVpOuiaqP4o6KUIRJFcUp9ep0nQnctL5eaex8gTQsEKtgpHkQv1ATUAjACkSC+hQJBMmiMCIsMnEl2AKdikRQMgAAAAAAAARgAJAAAAA
-          XiAQ9LFqq9f6Vilbso9dHp/i1fErXyLZd2dBkS6aVTSkklEGep90RFlBeplGkiqpFgpmSYLKajgi8gapwA4HEkf8ST5gWY7FTkykVYApA32JnuTBfKQlBE/m
-          kslFWA9iN5lElxwBrq8gnOIIk+DUJZAgkjfIaCYqc1GjFET5mwqQc7VWPhVuuhPofHZn3urOGZhVpqpSnuimOUsmi3rXwLroltfdfcgEEgIgLYcFEAZ53HI2
-          ATF4JyEFsFJkskLG4SCKRblCsgAAAAAEAAAEABYIAKyAA5WN52R09NZ+DZ6X9p5b8z5dFa67zuVLFO3qdBwsSBlzMSQLJpJtQwMmltJVTAcbSBlkK12yISAL
-          8ytY3AcNbkgyIxJqlwhuUFsOCcCVG5IIlM5Ksp8mfiWqW5uUL/iRaa7dSa+JT9GijUIm8lVKSmSRIGSpTgqWNsmswAShEcw2We5PvgZRqCxDkk4ASlwG21jA
-          RHkCLKYWDSynJUshNeOosfGstL7SyjmrGDsyjm623031cW1W/qIrwEBFAAAAZLl8BrATUHALAVFgslWxMBBblIihWQAAAAAABJALAAUA+oAB4W2Qj00lPxNY
-          top+Zlg6FihWbNNHK39T0lMy1vkUrfIFiB1ONzTjpZggvV2Cy8kKlNIF4JJdkZkmCyFHIWxcIoRDlHlf1Nmwvmq+b8K3Pl1Ouh/Dsv1q/sc+qapmW+WMH13f
-          EL1eLcUL82fM6q66prqdXqzKbqqVKTnZJH12tBqa/uKhd63AI+XppyoRIXY6H/ZNbXzaiheSpYfhVcYv0t/4QkfFRcro+xXVT6M+mzr7tLi6lWvyZivQaqiX
-          0daX4XJ4Q02nuuAOzav2r/2Ks/heGekrucKXS5T2Pu0mt6ot33nZV/3GGPuhs1So3CTUyw3CkKpltQzMhb7gVMqCpjkRDYDZCcSsGXvuAKnvk871r4liqnng
-          9KVuHhAcdVbrk0ma1NCt6quMJ5R5lwbJmQgQE8MkgBMEpNGUUKBbAeQkBFH1AGQAAAAAFRMcAAAAhgvDkgRH9ln2aChq3Xc5qcJ+SPjrwjqae30aOhfulV6J
-          OpSahNGKXBept7kEccAvS0WlUvdERnktKSyVpbQVKFDKRh77hI1G8gKJY8j4Ndq2psW3/if9D6tRe+BpnXOXileZxnltt5fIRmlvY+rTaS5qH1L5aOan/Qmk
-          0rv3c/Yp3a/kdqlU009NKSSWEgWvOzp7VimLdMPlvdnqCwQiEXmX6gqh53rFq/TFynPFS3R6ADi6nR3dPVP2qG4VS/qfPHqfkTVNVLoqpVVLw0+Tj6rTvT3u
-          lZoeaX/QJr6NDqpSsXHn7rf8j7vRnBUrKcNbNHY015XtOq39rZrzBHo6eVJEo5ZqVsyQQBPcDfbgQRZZYUxkhqcRgovB5uZyaVQ++Fj4tdQ3aouLhw2fGvsn
-          V1NHVo7lK7SvocqjnIRpbELwyBQGkg4CayAihTgQFsUAAAMgAAAAA4AAoTgnAAMDgKEUZjqqhcuDs04oawciynVqqF+8jqjEV87CnkhqmMhWpwTq8kRmc9iD
-          S2edgsrczlbyVNxnYEbxGICaa4MT2YWNwOb4jc69R0Laj+bPkpluEpb2N3Kuu5VU+XJ7+H2lXraZWKV1f2A6unsqxp6baiVu+75PSQR5CYp+x/uJ/RSve+P3
-          Zav2y1ftg/Bbb1NzS6Kza0i1HXVbhVV3G6lFMuElnDc7H63UpZP6V/oSNf8AhV00f7V1v+YjHO5Om+E29v0a96nuU9v/AHQ+LvT+1nhLegrr6NP4vpJuaTUd
-          orj5Kv3Kkn67n+eQf2n8T8K8N8Z8J1Hhfi2h0+u0Woodu9ptTbVy3dpfFVLlNH6c+9/9B3S6hX/HfdBqadJdzXV7P668/hVb4sXnmj/DXK/epJx8n8q3h+P0
-          egQdP2h9nvHPZP2i1HgPtL4Tq/CvEtO4u6XV23RWuz86XxUpT4ZzTowyed+z8fT1W8TvS+zPUimQj8eynDURwfX4fd6dQ7b2qX8TGvtq3rq42qio8bVXRepr
-          XDTA7ZG8FfkZab4BBOTREoWRngigmHsQJN4EgtLh7GzFK38jaKix1UtYzg4NKiV2xB3tjh3KVTqbiX4n/MsIoC2BFWSEzJQYKS8wFIAhUQJAaBFPJQMgAAAE
-          ABeCcAAgAKiPZlxG5H9llRrTf+step1VEQ0crSuNdanv/c6zXMgSEhiJL90yQgSDUIQu4VlKTURT3LwScQIMxlitdNmuqdqWzSpxuWtTZrS/CwODwdHwpftL
-          1XPSl/E5+6k6PhTXXep/dTA6BIhtlE43CIoyf0p/Qi/1VNN/vXW/5iP5rKT+lH6EP+qrpv8Ae2t/zEY8nxvx/X7GwXpxAWGG1G5wdn4V7xfdR7C+9P2efhHt
-          n4FY1tNCfwNVT+z1Gmb+9aur5qX5bPlM/n57/P0YPHPczo37R+H+K0+Ney9y/TYWprpVGo01VU9FN2lYqTiFXTid0pR/QX3ie9T2G91vs6/GPbTx2xobdSfw
-          NOvnv6lr7tq0vmrfnsuWj+ffv+/Sg8a98uk/7teHeFU+C+y1rUU36bFypXNTqq6Z6KrtSxSlMqimcw23Cjp493/GOeY/wLdE7gq9Ts4ub4pSviW6u9L/AJnP
-          hQzo+Jv9tbX7r/mc9rDCO1R81ul+SNRBKFFFKfZFfrJFgsqSFT+XGQ02hIqJc9ip+ZFtuANJYwEZmMbmgitTScfUKNZdX7x2lBxdQ/8Azt5/vFEIFECCrBIs
-          BFbIiIpFyOAqR2LsF3KQEABoyACgJgABI4GwADYAAR8lJwwFh9OrtVfvI7T2eTgurpqVS4cnbdU5+pQVWMhRnzJvwaXICGkxsvMfd3IQWQk2iQaW0AVYQxDJ
-          l4T2KBw6qei5VQ+G0fR4fc+HraU8KpdP9i6+30anrS+WpfxR8qw5W6A/IWZxsYsXlqNNTdTztUvM9IALzP6U/oRQ/wBFbTR/tXW/5iP5rH7Fe4n9KzV+5r3a
-          6z2P1PsgvG7P6zc1eivUav8AV3aquR1U3Jpq6qZUprKlrsZ5zZ01wuV/R/xTxbwzwTwnUeKeMa/TaHQ6ah13tTqbit27VK5qqbhI/Tf3w/pxafTvUeAe6HT0
-          au4por9oNba/ZUvvYsvNflXXC7U1H6v+9T30+33ve8Yeq9q/F6nobdfVpvCdM3b0mn7NUT81X79U1emx/npnj48+ref46ntD7Q+O+1ftDf8AHfaXxfWeLeJX
-          3NzVau67lb8k3slxSoS4RzOAiwdHO9oEWDx1N5afTVV46tqfUJHL1tz4mtrzKpilP0PK1S671NC5aRjfMyfVoLbqv1XcxQv4sLjqmG+zJL7lpWGsAwphcFkJ
-          QoI/UimyJIkRgo1TT3NBbAA243OHXV1ai4+9T/mdttKlvGMnBozL7uSj1pWChbFIM/UZC+hpARAoAiYyUgFWQATBkAFAAAAAAACADgAJHlUsZOtpqviaOiv9
-          2PyOXUtz7fDa5s3LP4XP5gfWsPk2tnJISRZkETCymUcQAoOCrbJPPgC5jA22JD4eChHlqLHx9PVT97el+ZyHjfDW53E4eT4dfpm079tf4l/UEfNpdV+r35qz
-          Q/tJfzO3S6a6FVQ1UnlNH45EvufVpdXXpnhdVDeaW/5ArswycHnZ1NnUL9nVnml7o9YQGV2KiwIwBVsCLk872otaelu5Up4pWWwRuuqmih11NJLdnF1Ooq1F
-          9tqKVilF1Gquair5sULalHz88L1AqUvpSlvEHYsWFZ0yof2t2/M+XRad0xfuKH91dvM+6lqIYVmHwi0p5wXbATZEgSOxZnC3BYIk+xpKB6jkKpCjgEfPq6uj
-          Q3XOWoX1OTb+yfb4nXFFFlcvqZ8dGMCDZVtuQcQAKlgQUImxeAAopjYBJoBJQrjp8yDgKyAAAA4AAAAAAEgIAZqLo7qs6+mXCq+VhqUzyrW7LB3W+BTj6njp
-          bnx9NTXzs/U+hoCMdUcBvMGSQXqlPBafsijkrxkAQdSjcnISKslRmlRUaA+HVaHqbuWFnd0f2Oa203S1lH5A3g8bumtXl89L6vxLDCuKsOU4Z9drxDU26Yda
-          rX76ktzw+9TLttVr8mfNVbuUOK6KqfVBH3rxWr71ilvyqK/Favu2afqznRgcBH03Nfqa04rVC7UqD5sty3LfLN0W7lbiiiqr0R9Fvw+/V/pGqF+bCx8u+Fln
-          3aXRw/iX0p4p4+p9FnT2bC+RfNzU9z0kKs5HmVJcfUnACcTA6sQTfYAWnc3Bin7JqUkAxEElIjhuSpT6AKeSo0lg+fWX/wBX0lVc/NtT6gczV3Vd11bWUn0r
-          6Gad5PO0sNtnqtizoUAbEFfqFlbkWxpbACTBSYyAnyJuyk43AqwjUYmSLbIAyAAAAW4FjzI1BceRGwnYAVBUgFmQ9wkQxVTJsPOQr08OvfC1DtVv5a9vU6mc
-          wzg1reHHmjr6PUfHsS389OKl/UJHsssQzcruZnLgKqUIBbBQBnpcmgUDKmdjRMDgQQqHAW+wZCIsruI3Ay6LXNuh/RFVq2sq3QvoirBZjkC8GW4QdUEp3YWR
-          KVJvpXYISpAiUSZeMGnHcnSo3BGUWM7lCJqqoWxiZnJspUShTJpKFBFCWFBeNwL9Di+IX1f1fw6X8tvH15OhrdR+r6f5X89WKf7nFt0tb7hcx60p4RsUYyyv
-          1CIgtwNgrRAAikkJjkKcBBBbERQRFKrIAAAAB9AAAAAAAAAABipYZLF+rTX/AIiTa2qXdG2m1g8qlKBHcpqproVdDlNSmJOTo9V8Cp0Vv9lU/wDlZ1ZnYQxp
-          vsRN9wkAL6CVGJkkxwT8wKm2zVOdzKWdzQFxMEn5mgSPUCZk1kkRzJZhSExZwZbzgS3MNkSwCEy5NbJQRKCxIVrZGZe5mWPzALLNcQhTyAGIjkhOrLwVLu2M
-          GqcopEoWCgDFddNq3VcraVNKls02km24S3k42t1b1Nfw7batJ/8AM+4HjevVanUO5UmuKV2RqinEGbahZR7RAAfQAC4ECMBAIJO5fQiAAAAuwC9C4AIpEygZ
-          AAAAAFkuBBAgEIKuQokTkskCQAEYCqljJmMl4gBI8q6MOD30Wr+F+xuv5OKvw/8AQxiDFVMz2Cyu2lKncuUpORptbVpv2dc1W/40+h1rVdN20q6alVS+UAhv
-          JVilw5NJElQ1SERemS5e4U7Pcu8gZCAIHfYmYiC5BREp3LCiJAmQJCWZG44LEIKykaSSe4L6BBJJOCGjMOSKipUvLNLCgRgsBFSwZcJNtwlyS5dptW3XXUqa
-          Vyzi6vW3NU3RRNNrt+L1Ksa1utd+p2rLi0t3+L/oeNqnHEEop8z1pShki7jVNMKQWSFQLECCgTyLwABI4EQghOBEQDgfUKeoRV6gJqoIi8ygZAAUAABsIBeQ
-          AfUAAAIwAAEAAEgAMtNI0BB4OmZwasXrulqdVurfel7M30rLWDDpTKOpp9fa1C6Z6K/wt/yPonDR+PVUJZPpseIXrK6bi+JR5vP5gdhSap2Z89jV6fUOKLkV
-          fhqwz6flSiSDOUTqDfYypguCy+xUyJYYIKSfIhqlYYwN1sVc8iCrYJEWVJUZdO4o7YLitoQXEHzajWWNPKquKqr8NOWQfQfJqNda080z13Pwp7epz73iOovz
-          TS/hUeW7+p4U0J8Ajd29d1NfXdcrilbIlNCXqVUpbG6aeRhv4lNJtbEjvkqXZAEEVLDIBSk+gAsEmMFM9wA5ASAFnGxEty+UAQFgsBJERQO4GQAFAABUJ7EW
-          FIIBdyAC/mOIJwFkqYIu7HAXcCxBkshdwRACwo3CoGk2UgSMOiOPzPP4eT3I6VG8BXg7fGTdvWamzimt1UrirKNdO8wY6EMNfZb8Vt/+9ZdL70uT6qNZpLi+
-          W9Sv8WP5nGqozJOnEJsiya/IVVS6X0tP0yRZPx1LpzS49D0pvaml/LfuL/iGnq/IFT5l2TOCtXq1/wDJufwK9Xq//wBNz+A09a7yzsYqrVH2nHrg4FV7U1L5
-          tRcf/EefQ6vtNv1Y0x3a9fpKKWnepb7U5PlueK0r/Q2an51YOcrccGlT5AyPS7rNVeTVV100/howjxpo7I9FSkjap5guGsKhbwbSfY0koyihkSgABRKTSSRE
-          G8hBhIheQBVC7mVu5KAknEgseYVINbIy/IJvvIQ5ZeAh+YFSxuAnjckgigIBWQAAAAABAAhyaggE+pUQAUkhFSlAQswMCABOGUiKAEFUbEEAAAkJlAGensYd
-          J6kgo8ujsh0OIg9i/Ug+fo8h0cQe3T5CF2QyHt08FbNqjB6xACMKjuOjzNpFhFMZSgoBFCblEMAVBbkYBvsM7yEWCieRfQiLyQCF4ZACKEAIkWEPqSQLlDIK
-          BnMcAomQLAAAyAAA4BQIgPoX6kgpJwFIwUEsFnzImickiYvdhZLwTBReASQuQCWCpb4AkBtI4wyTI2QJCAkOAFUi5gSEEiFSki7lmAp5FMyF6gDSIkJQRXsS
-          BuygiBIpJxABx3IEjUAiLyLEEWGyygGCcCMgEEjUYJwSUDF4ItpC23L5BYillIth/QIbKRJMwIAq2ck2ZcckwRVSHEhPyHBQ2CgbhEiKgAVWQAAG4ACPMFQj
-          uBEXgnJeAIBBVDASBhcheYDvkJAqAE+o4H1ALYpI8y7ACblAE25CyIG2wAQJyUDMY3KtyoATuQ1HmQApgJdwkUCTgn1KkIAoGxAASC3yAJ9TREkAAgoAEjzK
-          TID6CBBYwBICX8CwQBAjBSeQBDkKRkB9QtgtjQEAAGQAAALPoAUfUMIckwQoWxRoLYiQT3KBO5fUABwAFyWIiCKAoOAIEBEKABCgCJIFBKBeGQFSABJIoUnI
-          KkUYkAB3AAVIL9AAibCYRQlAUJ+RQRABdwVQAEACAUByCTgCgIAMAQaAnJpJQZSlmwPEDYvARAijgLBKShbAB5ERRGAJBQEABYIBIKgCAILgQiiF4GEMdwII
-          LgYgCAAAAAAAAEhFACAAAETIWWXZtAQsFiCICNArC2YEQLs85AEIlkoILwIIBoIAvBRAAA4JGIKgAAAFWCkjEmogAgRTwVKAP//Z
-          EOF
+          mkdir -p $res/mipmap-anydpi-v26 $res/values $res/values-night $res/values-v31 $res/values-night-v31
           cat > $res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@android:color/black"/>
-            <foreground android:drawable="@drawable/icon_art"/>
+            <background android:drawable="@color/icon_bg"/>
+            <foreground android:drawable="@drawable/icon_fg"/>
             <monochrome android:drawable="@drawable/icon_mono"/>
           </adaptive-icon>
           EOF
           mkdir -p $res/drawable
+          cat > $res/drawable/icon_fg.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+          <group android:scaleX="0.6244" android:scaleY="0.6244" android:translateX="14.49" android:translateY="20.40"><group android:rotation="8" android:pivotX="50" android:pivotY="66">
+          <path android:fillColor="@color/icon_fg" android:pathData="M20,66a30,30 0 1,0 60,0a30,30 0 1,0 -60,0z"/>
+          <path android:fillColor="@color/icon_fg" android:pathData="M66.5,35a3,3 0 0 1 3,-3H77a3,3 0 0 1 3,3V66H66.5z"/>
+          <path android:fillColor="@color/icon_fg" android:pathData="M69.5,15H89a3,3 0 0 1 3,3v7.5a3,3 0 0 1 -3,3H69.5a3,3 0 0 1 -3,-3V18a3,3 0 0 1 3,-3z"/>
+          </group></group></vector>
+          EOF
           cat > $res/drawable/icon_mono.xml <<'EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-            <path android:fillColor="#000" android:fillAlpha="0.4" android:pathData="M54,21.6a32.4,32.4 0 1,0 0.1,0zM54,39.9a14.1,14.1 0 1,1 -0.1,0z"/>
-            <path android:strokeColor="#000" android:strokeWidth="3" android:pathData="M54,41.5a12.5,12.5 0 1,0 0.1,0z"/>
-            <path android:fillColor="#000" android:strokeColor="#000" android:strokeWidth="2" android:strokeLineJoin="round" android:pathData="M51,48.5L60,54L51,59.5z"/>
-          </vector>
+          <group android:scaleX="0.6244" android:scaleY="0.6244" android:translateX="14.49" android:translateY="20.40"><group android:rotation="8" android:pivotX="50" android:pivotY="66">
+          <path android:fillColor="#000000" android:pathData="M20,66a30,30 0 1,0 60,0a30,30 0 1,0 -60,0z"/>
+          <path android:fillColor="#000000" android:pathData="M66.5,35a3,3 0 0 1 3,-3H77a3,3 0 0 1 3,3V66H66.5z"/>
+          <path android:fillColor="#000000" android:pathData="M69.5,15H89a3,3 0 0 1 3,3v7.5a3,3 0 0 1 -3,3H69.5a3,3 0 0 1 -3,-3V18a3,3 0 0 1 3,-3z"/>
+          </group></group></vector>
+          EOF
+          cat > $res/values/icon_colors.xml <<'EOF'
+          <resources><color name="icon_bg">#D8E2FF</color><color name="icon_fg">#244ECB</color></resources>
+          EOF
+          cat > $res/values-night/icon_colors.xml <<'EOF'
+          <resources><color name="icon_bg">#243152</color><color name="icon_fg">#A8C7FF</color></resources>
+          EOF
+          cat > $res/values-v31/icon_colors.xml <<'EOF'
+          <resources><color name="icon_bg">@android:color/system_accent1_100</color><color name="icon_fg">@android:color/system_accent1_700</color></resources>
+          EOF
+          cat > $res/values-night-v31/icon_colors.xml <<'EOF'
+          <resources><color name="icon_bg">@android:color/system_accent2_800</color><color name="icon_fg">@android:color/system_accent1_200</color></resources>
           EOF
           cd android
           cat > settings.gradle <<'EOF'
@@ -396,7 +356,7 @@ jobs:
               minSdk 29
               targetSdk 34
               versionCode 1
-              versionName '0.1'
+              versionName '0.2'
             }
           }
           EOF
